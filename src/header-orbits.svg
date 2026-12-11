@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 180" fill="none" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="ribbon" x1="0" y1="90" x2="1440" y2="90" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b9a0ff" stop-opacity="0"/><stop offset=".16" stop-color="#b9a0ff" stop-opacity=".25"/><stop offset=".43" stop-color="#d4baff" stop-opacity=".85"/><stop offset=".66" stop-color="#e7a3ce" stop-opacity=".5"/><stop offset="1" stop-color="#b9a0ff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="haze"><stop stop-color="#a38ce4" stop-opacity=".11"/><stop offset="1" stop-color="#a38ce4" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="700" cy="90" rx="620" ry="85" fill="url(#haze)"/>
+  <g stroke="url(#ribbon)">
+    <path d="M0 139 C205 148 300 40 550 38 C810 36 781 146 580 145 C385 144 430 14 737 17 C1025 20 1135 127 1440 75" stroke-width="2.1"/>
+    <path d="M0 151 C220 156 329 51 550 49 C775 46 753 132 584 133 C423 134 455 28 733 31 C1003 34 1137 140 1440 90" stroke-width="1.3"/>
+    <path d="M0 113 C243 81 338 6 614 13 C923 21 905 163 688 162 C470 162 586 51 832 60 C1068 69 1173 125 1440 48" stroke-width="1.15"/>
+    <path d="M0 81 C233 44 347 23 556 69 C794 122 983 124 1440 28" stroke-width=".9"/>
+    <path d="M0 131 C276 147 358 7 670 6 C965 5 1130 170 1440 122" stroke-width="3" opacity=".14"/>
+  </g>
+</svg>

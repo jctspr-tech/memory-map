@@ -1,0 +1,25 @@
+// Adapted manually from shadcn/ui new-york-v4. See SHADCN-SOURCE.md and LICENSE.
+import { cva } from 'class-variance-authority';
+import { cn } from 'cn';
+
+const alertVariants = cva('relative grid w-full grid-cols-[0_1fr] items-start gap-y-0.5 rounded-lg border border-solid px-4 py-3 text-sm', {
+  variants: {
+    variant: {
+      default: 'border-border bg-card text-card-foreground',
+      destructive: 'border-destructive bg-card text-destructive',
+    },
+  },
+  defaultVariants: { variant: 'default' },
+});
+
+function Alert({ className, variant, ...props }) {
+  return <div data-slot="alert" role="alert" className={cn(alertVariants({ variant }), className)} {...props} />;
+}
+function AlertTitle({ className, ...props }) {
+  return <div data-slot="alert-title" className={cn('col-start-2 min-h-4 font-medium tracking-tight', className)} {...props} />;
+}
+function AlertDescription({ className, ...props }) {
+  return <div data-slot="alert-description" className={cn('col-start-2 grid justify-items-start gap-1 text-sm text-muted-foreground [&_p]:leading-relaxed', className)} {...props} />;
+}
+
+export { Alert, AlertTitle, AlertDescription };

@@ -1,0 +1,90 @@
+# Dependencies and generated builds
+node_modules/
+dist/
+build/
+coverage/
+.vite/
+.cache/
+.parcel-cache/
+.turbo/
+
+# Local work, submission exports, backups and archives
+/work/
+/outputs/
+tmp/
+temp/
+backups/
+*.zip
+*.tar
+*.tar.*
+*.tgz
+*.gz
+*.7z
+*.rar
+*.bak
+*.backup
+*.old
+*.orig
+*~
+
+# Environment, credentials, local databases and browser profiles
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+id_rsa*
+id_ed25519*
+credentials*.json
+*service-account*.json
+*service_role*.json
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+IndexedDB/
+Local Storage/
+profiles/
+
+# Local environments, caches, editor and operating-system files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*.log
+
+# Media, QA screenshots and reference copies stay local.
+# Add precise exceptions only after checking privacy and redistribution rights.
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.avif
+*.heic
+*.heif
+*.mp4
+*.webm
+*.mov
+*.m4v
+*.avi
+*.mkv
+*.mp3
+*.wav
+*.m4a
+
+# Historical submission notes contain local account paths; preserve unchanged locally.
+/docs/submission-criteria-2026-11-22.md
+/docs/submission-next-ux-2026-11-22.md
+/docs/submission-video-2026-11-21.md
