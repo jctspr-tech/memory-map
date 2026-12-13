@@ -6,9 +6,9 @@
 
 | Локальный файл | Страница и исходное изображение | Что видно и как используется |
 | --- | --- | --- |
-| [photoprism-web-places.jpg](photoprism-web-places.jpg) | [Places](https://docs.photoprism.app/user-guide/organize/places/), [изображение](https://docs.photoprism.app/user-guide/organize/img/places-1-2502.jpg) | Основная карта, темная боковая панель, выделение активного раздела. Ориентир для сочетания карты и панели |
-| [photoprism-web-cluster.jpg](photoprism-web-cluster.jpg) | [Places](https://docs.photoprism.app/user-guide/organize/places/), [изображение](https://docs.photoprism.app/user-guide/organize/img/places-cluster-1-2502.jpg) | Круглые группы превью, счетчики, розовый контур выбора. Ориентир для различимости выбранного места |
-| [photoprism-web-people.jpg](photoprism-web-people.jpg) | [People](https://docs.photoprism.app/user-guide/organize/people/), [изображение](https://docs.photoprism.app/user-guide/organize/img/recognized-2503.jpg) | Сетка фото с именем и вторичной подписью на непрозрачной поверхности. Ориентир для превью с подписями |
+| photoprism-web-places.jpg (`photoprism-web-places.jpg`, локальный архив, не публикуется) | [Places](https://docs.photoprism.app/user-guide/organize/places/), [изображение](https://docs.photoprism.app/user-guide/organize/img/places-1-2502.jpg) | Основная карта, темная боковая панель, выделение активного раздела. Ориентир для сочетания карты и панели |
+| photoprism-web-cluster.jpg (`photoprism-web-cluster.jpg`, локальный архив, не публикуется) | [Places](https://docs.photoprism.app/user-guide/organize/places/), [изображение](https://docs.photoprism.app/user-guide/organize/img/places-cluster-1-2502.jpg) | Круглые группы превью, счетчики, розовый контур выбора. Ориентир для различимости выбранного места |
+| photoprism-web-people.jpg (`photoprism-web-people.jpg`, локальный архив, не публикуется) | [People](https://docs.photoprism.app/user-guide/organize/people/), [изображение](https://docs.photoprism.app/user-guide/organize/img/recognized-2503.jpg) | Сетка фото с именем и вторичной подписью на непрозрачной поверхности. Ориентир для превью с подписями |
 
 Снимки хранятся без правок, включая выделения на исходных изображениях. Это позднее дополнение реальными веб-примерами и материал для сопоставления при финализации документов. Нельзя утверждать, что прежний интерфейс был изначально построен по PhotoPrism: вариант «карта и правая панель» уже был согласован. В проект не переносятся поиск, распознавание лиц, кластеры, спутниковая карта и структура меню PhotoPrism. Портреты и фотоколлажи на снимках принадлежат референсу, не являются данными пользователя или собственными иллюстрациями проекта. Снимки не подключаются в приложение.
 
@@ -16,8 +16,8 @@
 
 Копии изображений, предоставленных пользователем для учебной сдачи:
 
-- [pinterest-inspo-2.png](pinterest-inspo-2.png): основной референс плавных орбит, бирюзовых штрихов, розовых и сиреневых акцентов и небольших звезд.
-- [pinterest-inspo-1.png](pinterest-inspo-1.png): отдельные острые вспышки и шероховатые штрихи.
+- pinterest-inspo-2.png (`pinterest-inspo-2.png`, локальный архив, не публикуется): основной референс плавных орбит, бирюзовых штрихов, розовых и сиреневых акцентов и небольших звезд.
+- pinterest-inspo-1.png (`pinterest-inspo-1.png`, локальный архив, не публикуется): отдельные острые вспышки и шероховатые штрихи.
 
 Копии не изменены. Это референсы настроения; компоновка интерфейса из них не выводится. Они не подключены как фон приложения. Имена авторов, исходные страницы Pinterest и лицензии не установлены в текущей передаче, поэтому свободная лицензия и собственное авторство не заявляются. Перед использованием за пределами учебного комплекта нужно уточнить происхождение и права. CC BY-NC-SA PhotoPrism к этим двум изображениям не относится.
 

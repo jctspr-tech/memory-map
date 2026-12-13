@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-13",
+  "status": "release_in_progress_awaiting_host_logins",
+  "publicRepository": "https://github.com/jctspr-tech/memory-map",
+  "publicApplication": null,
+  "successfulWorkflow": null,
+  "deployment": null,
+  "candidateFilesScanned": 99,
+  "knownCredentialMatches": [],
+  "localPathOrPersonalEmailFiles": [],
+  "unpublishedMarkdownLinks": [],
+  "historyUniqueBlobs": 58,
+  "historyCredentialMatches": [],
+  "authorEmailChoicePending": false,
+  "checks": {
+    "node": {
+      "passed": 45,
+      "failed": 0
+    },
+    "sqlStatic": {
+      "functions": 20,
+      "rlsTables": 7,
+      "serviceRpc": 5
+    },
+    "mockProductionBrowser": {
+      "passed": 6,
+      "port": 8767,
+      "retry": 0
+    },
+    "prebuiltReleaseMockedBrowser": {
+      "passed": 6,
+      "port": 8767,
+      "retry": 0,
+      "artifactUnchanged": true
+    },
+    "audit": {
+      "all": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "runtime": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      }
+    }
+  },
+  "releaseArtifactHash": "e3525974c36128b29850aec614c403d439acc4815b5c10ffcbabc8a529e11a4a",
+  "limitations": [
+    "No public CI run or deployment",
+    "Deployed backend CORS unchanged",
+    "Stadia public domain not authorized",
+    "New live private-file probes not run",
+    "OS file picker remains manual",
+    "Old unknown reservations unchanged; no strict physical quota guarantee"
+  ],
+  "npmCiIgnoreScripts": "passed; pinned dependencies unchanged",
+  "publicRoot": "b438fc7ce93b4a2bbec663525884d93d3802ba64",
+  "originalHistoryBackedUpLocally": true
+}
