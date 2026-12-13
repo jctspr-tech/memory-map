@@ -21,7 +21,7 @@ export default function AttachmentsPicker({ draft, usedBytes, onChange, onBusy }
     if (!files.length) return;
     const candidates = files.map((file) => ({ id: crypto.randomUUID(), file, name: file.name, size: file.size, type: mediaType(file), shotAt: null }));
     const unsupported = candidates.find((item) => !item.type);
-    const validation = unsupported ? `Формат «${unsupported.name}» не поддерживается. Выберите JPEG, PNG, WebP, MP4 или WebM.` : attachmentError([...draft.attachments, ...candidates], usedBytes);
+    const validation = unsupported ? `Формат «${unsupported.name}» не поддерживается. Выберите JPEG, PNG, WebP, MP4 или WebM.` : attachmentError([...draft.attachments, ...candidates]);
     if (validation) { setError(validation); input.value = ''; return; }
     const duplicate = candidates.some((item, i) => [...draft.attachments, ...candidates.slice(0, i)].some((other) => other.name === item.name && other.size === item.size && other.file.lastModified === item.file.lastModified));
     if (duplicate) { setError('Один из выбранных файлов уже добавлен. Выберите остальные отдельно.'); input.value = ''; return; }
@@ -46,7 +46,7 @@ export default function AttachmentsPicker({ draft, usedBytes, onChange, onBusy }
     <legend>Фото и видео <span className="optional">Необязательно</span></legend>
     <Label htmlFor="attachments" className="visually-hidden">Добавить фото и видео</Label>
     <Input id="attachments" name="files" type="file" multiple accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" onChange={add} aria-invalid={!!error} aria-describedby={`attachments-hint${error ? ' attachments-error' : ''}`} />
-    <p className="field-hint" id="attachments-hint">До 10 фото по 15 МБ и 2 видео по 100 МБ. Сохранено {formatBytes(usedBytes)} из 500 МБ. Фото: JPEG, PNG, WebP. Видео: MP4, WebM; воспроизведение зависит от кодека и браузера.</p>
+    <p className="field-hint" id="attachments-hint">До 10 фото по 15 МиБ (15 728 640 байт) и 2 видео по 50 МБ (50 000 000 байт). Занято с резервами {formatBytes(usedBytes)} из 300 МБ. Каждый новый файл резервирует полный лимит до проверки загрузки. Фото: JPEG, PNG, WebP. Видео: MP4, WebM; воспроизведение зависит от кодека и браузера.</p>
     {reading && <p role="status" className="field-hint">Читаем файлы и дату съемки…</p>}
     {error && <p className="field-error" id="attachments-error" role="alert">{error}</p>}
     {!!draft.attachments.length && <ul className="draft-media">{draft.attachments.map((item) => <li key={item.id}>

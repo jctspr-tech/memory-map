@@ -1,0 +1,213 @@
+[
+  {
+    "phase": "before",
+    "at": "2026-12-13T10:52:13.525Z",
+    "accounts": {
+      "A": {
+        "places": 1,
+        "visits": 1,
+        "people": 1,
+        "charged_bytes": 15734178,
+        "pending": [
+          {
+            "idHash": "27a764fbb69970a4",
+            "state": "cancelled_pending",
+            "files": [
+              {
+                "upload_state": "in_flight",
+                "state": "cleanup",
+                "charged_bytes": 15728640
+              }
+            ]
+          }
+        ],
+        "visit": {
+          "id": "98b44060-4a3e-4711-a94e-a3ce6e48fd90",
+          "revision": 2,
+          "createdAt": 1797158625562,
+          "media": [
+            {
+              "name": "qa-photo.png",
+              "bytes": 179,
+              "sha256": "ed7cc13ba84238460798a29082edb942cd964ff38f082ba2528482a7ca52e77b"
+            },
+            {
+              "name": "qa-motion.webm",
+              "bytes": 5359,
+              "sha256": "4ae202844ed250dde7dda04479d70db34057f6d39f113f6c54ab8d27d07fc322"
+            }
+          ]
+        }
+      },
+      "B": {
+        "places": 0,
+        "visits": 0,
+        "people": 1,
+        "charged_bytes": 15728640,
+        "pending": [
+          {
+            "idHash": "9b3c9dcc6fb815a2",
+            "state": "cancelled_pending",
+            "files": [
+              {
+                "upload_state": "in_flight",
+                "state": "cleanup",
+                "charged_bytes": 15728640
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "phase": "edited",
+    "at": "2026-12-13T10:53:32.748Z",
+    "accounts": {
+      "A": {
+        "places": 1,
+        "visits": 1,
+        "people": 2,
+        "charged_bytes": 15734178,
+        "pending": [
+          {
+            "idHash": "27a764fbb69970a4",
+            "state": "cancelled_pending",
+            "files": [
+              {
+                "upload_state": "in_flight",
+                "state": "cleanup",
+                "charged_bytes": 15728640
+              }
+            ]
+          }
+        ],
+        "visit": {
+          "id": "98b44060-4a3e-4711-a94e-a3ce6e48fd90",
+          "revision": 3,
+          "createdAt": 1797158625562,
+          "media": [
+            {
+              "name": "qa-photo.png",
+              "bytes": 179,
+              "sha256": "ed7cc13ba84238460798a29082edb942cd964ff38f082ba2528482a7ca52e77b"
+            },
+            {
+              "name": "qa-motion.webm",
+              "bytes": 5359,
+              "sha256": "4ae202844ed250dde7dda04479d70db34057f6d39f113f6c54ab8d27d07fc322"
+            }
+          ]
+        }
+      },
+      "B": {
+        "places": 0,
+        "visits": 0,
+        "people": 1,
+        "charged_bytes": 15728640,
+        "pending": [
+          {
+            "idHash": "9b3c9dcc6fb815a2",
+            "state": "cancelled_pending",
+            "files": [
+              {
+                "upload_state": "in_flight",
+                "state": "cleanup",
+                "charged_bytes": 15728640
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "identityPreserved": true
+  },
+  {
+    "phase": "final",
+    "at": "2026-12-13T10:56:06.115Z",
+    "accounts": {
+      "A": {
+        "places": 0,
+        "visits": 0,
+        "people": 2,
+        "charged_bytes": 15728640,
+        "pending": [
+          {
+            "idHash": "27a764fbb69970a4",
+            "state": "cancelled_pending",
+            "files": [
+              {
+                "upload_state": "in_flight",
+                "state": "cleanup",
+                "charged_bytes": 15728640
+              }
+            ]
+          }
+        ]
+      },
+      "B": {
+        "places": 0,
+        "visits": 0,
+        "people": 1,
+        "charged_bytes": 15728640,
+        "pending": [
+          {
+            "idHash": "9b3c9dcc6fb815a2",
+            "state": "cancelled_pending",
+            "files": [
+              {
+                "upload_state": "in_flight",
+                "state": "cleanup",
+                "charged_bytes": 15728640
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "knownUiRecordsCleaned": true,
+    "unknownUnchanged": true
+  },
+  {
+    "phase": "browser",
+    "date": "2026-12-13",
+    "origin": "http://127.0.0.1:8766",
+    "realCloud": true,
+    "fileInput": "CDP DataTransfer of synthetic fixtures; OS picker not accepted",
+    "checks": [
+      "A real login/create/participant/photo/video/reload",
+      "edit cancel/save",
+      "new person RPC",
+      "future date and photo cap+1 retain draft",
+      "offline browser save error then online retry",
+      "filter one person/reset",
+      "logout/A-to-B isolation/return A",
+      "delete cancel/focus/confirm",
+      "photo Escape/focus",
+      "1280x800 and 390x844"
+    ],
+    "playback": {
+      "fixture": "qa-motion.webm",
+      "bytes": 5359,
+      "width": 320,
+      "height": 180,
+      "duration": 1.985941,
+      "observedPlayingTime": 0.0393,
+      "observedPaused": false,
+      "ended": true,
+      "decodedFrames": 24,
+      "droppedFrames": 0,
+      "error": null
+    },
+    "narrow": {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390
+    },
+    "finalUi": "signed out; ordinary viewport/network restored",
+    "clientUnitTests": 20,
+    "serverMockTests": 22,
+    "finalSourceSmoke": "A login -> reload restored empty diary -> logout; real browser, final source",
+    "combinedUnitPass": 42
+  }
+]

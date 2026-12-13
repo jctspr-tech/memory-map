@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Button } from './components/ui/button.jsx';
-import { readAttachments } from './storage.js';
 
-export default function MediaGallery({ visit }) {
+export default function MediaGallery({ visit, readAttachments }) {
   const [expanded, setExpanded] = useState(false);
   const [files, setFiles] = useState(null);
   const [error, setError] = useState('');
@@ -28,7 +27,7 @@ export default function MediaGallery({ visit }) {
       setFiles(next);
     }).catch(() => { if (!cancelled) setError('Не удалось открыть вложения. Попробуйте еще раз.'); });
     return () => { cancelled = true; urls.forEach((url) => URL.revokeObjectURL(url)); };
-  }, [expanded, visit.id, attempt]);
+  }, [expanded, visit, attempt, readAttachments]);
   if (!media.length) return null;
   function open(item, event) { opener.current = event.currentTarget; setMediaError(false); setActive(item); dialog.current.showModal(); }
   function close() { dialog.current.close(); }
@@ -36,7 +35,7 @@ export default function MediaGallery({ visit }) {
     <Button variant="outline" type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>{expanded ? 'Скрыть вложения' : `Открыть вложения (${media.length})`}</Button>
     {expanded && <>
       {error ? <p className="field-error" role="alert">{error} <Button variant="outline" type="button" onClick={() => setAttempt(attempt + 1)}>Повторить</Button></p> : !files ? <p className="field-hint" role="status">Открываем файлы…</p> : <ul className="media-grid">{files.map((item) => <li key={item.id}>
-        {item.url ? <button type="button" className="media-thumb" aria-label={`Открыть ${item.name}`} onClick={(event) => open(item, event)}>{item.type.startsWith('video/') ? <video src={item.url} muted playsInline preload="metadata" aria-label={`Видео: ${item.name}`} /> : <img src={item.url} alt={item.name} loading="lazy" />}<span>{item.type.startsWith('video/') ? '▶ Видео · ' : ''}{item.name}</span></button> : <p className="field-error">Файл «{item.name}» недоступен в хранилище этого браузера.</p>}
+        {item.url ? <button type="button" className="media-thumb" aria-label={`Открыть ${item.name}`} onClick={(event) => open(item, event)}>{item.type.startsWith('video/') ? <video src={item.url} muted playsInline preload="metadata" aria-label={`Видео: ${item.name}`} /> : <img src={item.url} alt={item.name} loading="lazy" />}<span>{item.type.startsWith('video/') ? '▶ Видео · ' : ''}{item.name}</span></button> : <p className="field-error">Файл «{item.name}» недоступен в облачном хранилище.</p>}
       </li>)}</ul>}
     </>}
     <dialog ref={dialog} className="media-dialog" onClose={() => { setActive(null); opener.current?.focus(); }} onCancel={() => setActive(null)} aria-label={active?.name || 'Просмотр вложения'}>

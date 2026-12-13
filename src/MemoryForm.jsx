@@ -25,7 +25,7 @@ export default function MemoryForm({ formRef, headingRef, editing = false, draft
     <div className="form-scroll">
       <p className="eyebrow">{editing ? 'Изменение посещения' : 'Новое посещение'}</p><h2 tabIndex={-1} ref={headingRef}>{editing ? 'Редактировать воспоминание' : 'Сохранить момент'}</h2>
       <p className="muted">Место, дата и время обязательны. Остальное можно оставить пустым.</p>
-      <p className="field-hint">Дата и время не могут быть позже текущей минуты этого браузера.</p>
+      <p className="field-hint">Дата и время не могут быть позже текущей минуты по Москве (Europe/Moscow).</p>
       <fieldset disabled={busy}>
         <legend className="visually-hidden">Данные воспоминания</legend>
         <Label htmlFor="place">Место *</Label>

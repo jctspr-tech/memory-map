@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Orbit, LogOut, Plus, Sparkles } from 'lucide-react';
 import MemoryMap from './MemoryMap.jsx';
 import MemoryForm from './MemoryForm.jsx';
 import MediaGallery from './MediaGallery.jsx';
-import DemoGate, { useDemoProfile } from './DemoGate.jsx';
+import DemoGate, { useCloudProfile } from './DemoGate.jsx';
 import { PersonLabel } from './PeoplePicker.jsx';
 import { Button } from './components/ui/button.jsx';
 import { Badge } from './components/ui/badge.jsx';
@@ -11,11 +11,18 @@ import { Card } from './components/ui/card.jsx';
 import { Label } from './components/ui/label.jsx';
 import { NativeSelect, NativeSelectOption } from './components/ui/native-select.jsx';
 import { Alert, AlertDescription } from './components/ui/alert.jsx';
-import { readMemories, saveMemory, savePerson, readAttachments, updateMemory, deleteMemory, storageError } from './storage.js';
-import { newDraft, validateDraft, dateLabel, coordinates, chronological, storedBytes, attachmentError } from './domain.js';
+import { createCloudDiary } from './cloud-storage.js';
+import { cloudError as storageError } from './cloud-auth.js';
+import { newDraft, validateDraft, dateLabel, coordinates, chronological, attachmentError, reservationError, formatBytes } from './domain.js';
 
-function MemoryApp({ profile, warning, onSignOut }) {
+function MemoryApp({ profile, generation, warning, onSignOut }) {
+  const cloud = useMemo(() => createCloudDiary(profile.id, generation), [profile.id, generation]);
+  const { readAttachments, savePerson, saveMemory, updateMemory, deleteMemory } = cloud;
+  const [quota, setQuota] = useState({ charged_bytes: 0, operations: [] });
+  const [recoverError, setRecoverError] = useState('');
+  function accept(result) { if (result?.diary) setData(result.diary); if (result?.recovery) setQuota(result.recovery); }
   const [data, setData] = useState({ places: [], visits: [], people: [] });
+  const personAttempt = useRef(null);
   const [loaded, setLoaded] = useState(false);
   const [loadError, setLoadError] = useState('');
   const [view, setView] = useState('home');
@@ -42,7 +49,7 @@ function MemoryApp({ profile, warning, onSignOut }) {
     if (deleteTarget) { deleteDialog.current.showModal(); deleteCancel.current?.focus(); }
   }, [deleteTarget]);
   function returnActionFocus() {
-    requestAnimationFrame(() => { (actionOpener.current?.isConnected ? actionOpener.current : document.getElementById(actionOpener.current?.id) || heading.current)?.focus(); });
+    requestAnimationFrame(() => requestAnimationFrame(() => { (actionOpener.current?.isConnected ? actionOpener.current : document.getElementById(actionOpener.current?.id) || heading.current)?.focus(); }));
   }
   async function startEdit(visit, opener) {
     if (mutationBusy.current || saving || processing) return;
@@ -68,16 +75,27 @@ function MemoryApp({ profile, warning, onSignOut }) {
     if (mutationBusy.current || saving || processing) return;
     actionOpener.current = opener; setDeleteError(''); setDeleteTarget(visit);
   }
+  async function cancelDelete() {
+    if (mutationBusy.current) return;
+    mutationBusy.current = true; setDeleting(true);
+    try {
+      const outcome = await cloud.cancelCurrent(); accept(outcome);
+      if (outcome?.result) setNotice('Предыдущее действие уже завершено на сервере. Список обновлен.');
+      deleteDialog.current.close();
+    } catch (failure) { setDeleteError(storageError(failure)); }
+    finally { setDeleting(false); mutationBusy.current = false; }
+  }
   async function confirmDelete() {
     if (mutationBusy.current || !deleteTarget) return;
     mutationBusy.current = true; setDeleting(true); setDeleteError('');
     try {
-      const { removedPlaceId } = await deleteMemory(deleteTarget.id);
-      setData((previous) => ({ ...previous, visits: previous.visits.filter((visit) => visit.id !== deleteTarget.id), places: previous.places.filter((place) => place.id !== removedPlaceId) }));
-      if (removedPlaceId === selectedId) { setSelectedId(null); setFocusPlace(null); setView('home'); }
-      setSavedVisitId(null); setEditLoad(null); setNotice('Посещение и его вложения удалены из этого браузера.');
+      const outcome = await deleteMemory(deleteTarget);
+      accept(outcome);
+      if (outcome.refreshNeeded) { setLoaded(false); setLoadError('Удаление подтверждено сервером. Обновите список.'); }
+      if (outcome.result.removed_place_id === selectedId) { setSelectedId(null); setFocusPlace(null); setView('home'); }
+      setSavedVisitId(null); setEditLoad(null); setNotice(`Посещение удалено.${outcome.cleanupPending ? ' Очистка вложений еще не завершена; резерв удерживается.' : ' Очистка вложений завершена.'}`);
       deleteDialog.current.close();
-    } catch { setDeleteError('Не удалось удалить посещение. Данные не изменены. Повторите удаление.'); }
+    } catch (failure) { setDeleteError(storageError(failure)); }
     finally { setDeleting(false); mutationBusy.current = false; }
   }
   const [focusPlace, setFocusPlace] = useState(null);
@@ -87,10 +105,10 @@ function MemoryApp({ profile, warning, onSignOut }) {
   const wasPicking = useRef(false);
   async function load() {
     setLoadError('');
-    try { setData(await readMemories()); setLoaded(true); }
+    try { const result = await cloud.initialize(); accept(result); if (result.priorResult) setNotice('Предыдущее действие подтверждено сервером. Список обновлен.'); setLoaded(true); }
     catch (failure) { setLoadError(storageError(failure, 'load')); }
   }
-  useEffect(() => { load(); }, []);
+  useEffect(() => { load(); }, [cloud]);
   useEffect(() => { if (view !== 'place' || !savedVisitId) heading.current?.focus(); }, [view, selectedId]);
   useEffect(() => {
     if (wasPicking.current && !picking && view === 'form') {
@@ -140,13 +158,23 @@ function MemoryApp({ profile, warning, onSignOut }) {
     if (view === 'form') { if (picking) { patchDraft({ placeId: id }); setPicking(false); } return; }
     setSelectedId(id); setSavedVisitId(null); setFocusPlace(data.places.find((place) => place.id === id)); setView('place'); setNotice('');
   }
-  function cancelForm() { const wasEditing = !!editingVisit; setEditingVisit(null); setView(selectedPlace ? 'place' : 'home'); setPicking(false); setFieldErrors({}); setSaveError(''); setDraft(newDraft()); if (wasEditing) returnActionFocus(); }
+  async function cancelForm() {
+    if (mutationBusy.current) return;
+    mutationBusy.current = true; setSaving(true);
+    try {
+      const outcome = await cloud.cancelCurrent(); accept(outcome);
+      if (outcome?.result) { setLoaded(false); await load(); setNotice('Предыдущее действие уже сохранено на сервере. Список обновлен.'); }
+    } catch (failure) { setSaveError(storageError(failure)); setSaving(false); mutationBusy.current = false; return; }
+    setSaving(false); mutationBusy.current = false;
+    const wasEditing = !!editingVisit; setEditingVisit(null); setView(selectedPlace ? 'place' : 'home'); setPicking(false); setFieldErrors({}); setSaveError(''); setDraft(newDraft()); if (wasEditing) returnActionFocus(); }
   async function createPerson(fields) {
-    const person = { id: crypto.randomUUID(), ...fields, createdAt: Date.now() };
-    try { await savePerson(person); }
+    if (!personAttempt.current || JSON.stringify(personAttempt.current.fields) !== JSON.stringify(fields)) personAttempt.current = { fields, person: { id: crypto.randomUUID(), ...fields, createdAt: Date.now() } };
+    const person = personAttempt.current.person;
+    try { Object.assign(person, await savePerson(person)); }
     catch (failure) { throw new Error(storageError(failure)); }
     setData((previous) => ({ ...previous, people: [...previous.people, person] }));
     setDraft((previous) => ({ ...previous, personIds: [...previous.personIds, person.id] }));
+    personAttempt.current = null;
   }
   async function submit(event) {
     event.preventDefault();
@@ -155,7 +183,7 @@ function MemoryApp({ profile, warning, onSignOut }) {
     const errors = validateDraft(draft);
     if (draft.date && !errors.date && !formRef.current.elements.namedItem('date').validity.valid && !formRef.current.elements.namedItem('date').validity.rangeOverflow) errors.date = 'Укажите корректную дату посещения.';
     if (draft.time && !errors.time && !formRef.current.elements.namedItem('time').validity.valid && !formRef.current.elements.namedItem('time').validity.rangeOverflow) errors.time = 'Укажите корректное время посещения.';
-    const mediaError = attachmentError(draft.attachments, storedBytes(data.visits.filter((visit) => visit.id !== editingVisit?.id)));
+    const mediaError = (attachmentError(draft.attachments) || (!cloud.hasCurrent() && reservationError(draft.attachments, quota.charged_bytes)));
     if (mediaError) errors.attachments = mediaError;
     setFieldErrors(errors);
     if (Object.keys(errors).length) { requestAnimationFrame(() => formRef.current?.elements.namedItem(Object.keys(errors)[0] === 'attachments' ? 'files' : Object.keys(errors)[0])?.focus()); return; }
@@ -170,14 +198,20 @@ function MemoryApp({ profile, warning, onSignOut }) {
         media: draft.attachments.map(({ id, name, type, size, shotAt }) => ({ id, name, type, size, shotAt })),
       };
       const result = editingVisit ? await updateMemory(newPlace, visit, draft.attachments) : await saveMemory(newPlace, visit, draft.attachments);
-      setData((previous) => ({ ...previous,
-        places: [...previous.places.filter((place) => place.id !== result?.removedPlaceId), ...(newPlace ? [newPlace] : [])],
-        visits: editingVisit ? previous.visits.map((item) => item.id === visit.id ? visit : item) : [...previous.visits, visit] }));
-      const cleared = personId && !visit.personIds.includes(personId);
+      accept(result);
+      const canonical = result.diary?.visits.find(item => item.id === result.result.visit_id);
+      const targetPlace = result.diary?.places.find(item => item.id === canonical?.placeId);
+      if (result.previousSavedDraftChanged) {
+        setEditingVisit(canonical || { ...visit, id: result.result.visit_id, revision: result.result.revision });
+        setSaveError('Предыдущая попытка уже сохранена на сервере. Новые правки остались в форме; проверьте их и сохраните отдельно.');
+        return;
+      }
+      const cleared = personId && canonical && !canonical.personIds.includes(personId);
       if (cleared) setPersonId('');
-      setSelectedId(placeId); setFocusPlace(newPlace || data.places.find((place) => place.id === placeId)); setDraft(newDraft()); setSavedVisitId(visit.id); setView('place');
-      setNotice(`${editingVisit ? 'Изменения сохранены' : 'Воспоминание сохранено'} в этом браузере.${cleared ? ' Фильтр по человеку сброшен, чтобы показать запись.' : ''}`); setEditingVisit(null);
-    } catch (failure) { setSaveError(storageError(failure)); }
+      setSelectedId(canonical?.placeId || null); setFocusPlace(targetPlace || null); setDraft(newDraft()); setSavedVisitId(canonical?.id || null); setView(canonical ? 'place' : 'home');
+      setNotice(`${editingVisit ? 'Изменения сохранены' : 'Воспоминание сохранено'} в Supabase.${result.cleanupPending ? ' Очистка исключенных файлов еще не завершена; резерв удерживается.' : ''}${cleared ? ' Фильтр по человеку сброшен, чтобы показать запись.' : ''}`); setEditingVisit(null);
+      if (result.refreshNeeded) { setLoaded(false); setLoadError('Сохранение подтверждено сервером. Обновите список.'); }
+    } catch (failure) { setSaveError(storageError(failure)); try { setQuota(await cloud.recover()); } catch { /* Keep last known quota until network recovers. */ } }
     finally { setSaving(false); mutationBusy.current = false; }
   }
   function changeFilter(value) { if (processing || deleting) return; setPersonId(value); setSavedVisitId(null); setNotice(''); }
@@ -185,10 +219,11 @@ function MemoryApp({ profile, warning, onSignOut }) {
     <a className="skip-link" href="#side-panel">К содержимому панели</a>
     <header className="app-header">
       <div className="brand"><span className="brand-icon" aria-hidden="true">◎</span><div><h1>Карта воспоминаний</h1><p>Места, в которые хочется вернуться</p></div></div>
-      <div className="profile-control"><span className="profile-name"><Orbit size={20} aria-hidden="true" />{profile.name}</span><Badge variant="outline" className="stage-label">Демо-вход</Badge>{view !== 'form' && <Button variant="ghost" type="button" className="logout-button" onClick={onSignOut} disabled={saving || processing || deleting}><LogOut size={16} aria-hidden="true" />Выйти</Button>}</div>
+      <div className="profile-control"><span className="profile-name"><Orbit size={20} aria-hidden="true" />{profile.name}</span><Badge variant="outline" className="stage-label">Supabase</Badge>{<Button variant="ghost" type="button" className="logout-button" onClick={onSignOut} disabled={saving || processing || deleting}><LogOut size={16} aria-hidden="true" />Выйти</Button>}</div>
       {view !== 'form' && <Button type="button" className="primary add-button" onClick={() => startVisit()} disabled={!loaded || saving || processing || deleting}><Plus size={18} aria-hidden="true" />Добавить воспоминание</Button>}
     </header>
     {warning && <p className="session-warning" role="status">{warning}</p>}
+    {loaded && <div className="session-warning" role="status">Занято с резервами: {formatBytes(quota.charged_bytes)} из 300 МБ. {quota.operations.some(op => op.state.endsWith('_pending')) && 'Есть незавершенная очистка. Резерв удерживается, новые записи доступны в остатке квоты.'} {recoverError && <span>{recoverError}</span>}<Button variant="ghost" type="button" disabled={saving || processing || deleting} onClick={async () => { try { setRecoverError(''); const r = await cloud.recover(null, true); setQuota(r); } catch (failure) { setRecoverError(storageError(failure)); } }}>Проверить очистку</Button>{view !== 'form' && quota.operations.some(op => ['uploading', 'sealed'].includes(op.state)) && <><p>Есть незавершенная попытка сохранения. После перезагрузки файлы нужно выбрать заново. Отмена попытки сохранит прежнюю запись; неизвестный резерв может остаться.</p><Button variant="outline" type="button" disabled={saving || processing || deleting} onClick={async () => { setProcessing(true); try { accept(await cloud.abandonPending()); setRecoverError(''); } catch (failure) { setRecoverError(storageError(failure)); } finally { setProcessing(false); } }}>Отменить незавершенную попытку</Button></>}</div>}
     <main className={`workspace ${view === 'form' ? 'editing' : ''}`}>
       <div className="atlas-sky" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="none" fill="none"><path d="M-90 210C140-120 680-50 1140 32M-70 226C150-94 680-31 1130 43M310 822C490 660 980 650 1280 290" stroke="#B9A0FF" strokeWidth="1"/><path d="M-40 240C160-62 670-12 1020 35M345 820C510 688 980 680 1250 320" stroke="#F59BD2" strokeWidth="2" opacity=".5"/></svg><span /><span /><span /><span /><span /></div>
       <MemoryMap places={view === 'form' ? data.places : visiblePlaces} selectedPlaceId={view === 'form' ? draft.placeId : selectedId}
@@ -196,13 +231,13 @@ function MemoryApp({ profile, warning, onSignOut }) {
         editing={view === 'form'} focusPlace={focusPlace} onPoint={choosePoint} onPlace={openPlace} onFinishPicking={() => setPicking(false)}
         trail={view === 'form' ? [] : trail} trailColor={selectedPerson?.color} filterKey={personId} />
       <aside className={`side-panel ${view === 'form' ? 'has-form' : ''} ${picking ? 'panel-picking' : ''}`} id="side-panel" aria-label="Воспоминания">
-        {loaded && view === 'form' ? <MemoryForm formRef={formRef} headingRef={heading} draft={draft} places={data.places} people={data.people} editing={!!editingVisit} usedBytes={storedBytes(data.visits.filter((visit) => visit.id !== editingVisit?.id))}
+        {loaded && view === 'form' ? <MemoryForm formRef={formRef} headingRef={heading} draft={draft} places={data.places} people={data.people} editing={!!editingVisit} usedBytes={quota.charged_bytes}
           errors={fieldErrors} saveError={saveError} saving={saving} processing={processing} onBusy={setProcessing} onCreatePerson={createPerson} onChange={patchDraft} onSubmit={submit} onPick={() => setPicking(true)} onCancel={cancelForm} /> : <div className="panel-body">
           {editLoad && <Alert className="error" variant="destructive"><AlertDescription className="message-copy">
             {editLoad.error ? <><p role="alert">{editLoad.error}</p><Button variant="outline" type="button" disabled={processing} onClick={() => startEdit(data.visits.find((visit) => visit.id === editLoad.id))}>Повторить открытие редактирования</Button><Button variant="ghost" type="button" onClick={() => { setEditLoad(null); returnActionFocus(); }}>Закрыть сообщение</Button></> : <p role="status">Читаем исходные вложения…</p>}
           </AlertDescription></Alert>}
           {notice && !savedVisitId && <p role="status" className="success">{notice}</p>}
-          {!loaded ? <><h2 tabIndex={-1} ref={heading}>Ваша карта</h2>{loadError ? <Alert variant="destructive" className="error"><AlertDescription className="message-copy"><p>{loadError}</p><Button variant="outline" type="button" onClick={load}>Повторить загрузку</Button></AlertDescription></Alert> : <p role="status">Открываем хранилище браузера…</p>}</> : <>
+          {!loaded ? <><h2 tabIndex={-1} ref={heading}>Ваша карта</h2>{loadError ? <Alert variant="destructive" className="error"><AlertDescription className="message-copy"><p>{loadError}</p><Button variant="outline" type="button" onClick={load}>Повторить загрузку</Button></AlertDescription></Alert> : <p role="status">Загружаем ваш дневник…</p>}</> : <>
             <div className="person-filter"><Label htmlFor="person-filter">Воспоминания с человеком</Label><NativeSelect id="person-filter" disabled={processing || deleting} value={personId} onChange={(event) => changeFilter(event.target.value)}><NativeSelectOption value="">Все воспоминания</NativeSelectOption>{data.people.map((person) => <NativeSelectOption key={person.id} value={person.id}>{person.name}</NativeSelectOption>)}</NativeSelect>
               {selectedPerson && <div className="filter-status" role="status"><PersonLabel person={selectedPerson} /><Button variant="ghost" type="button" onClick={() => changeFilter('')}>Сбросить</Button><p className="field-hint">Событий: {filteredVisits.length}. Линия показывает порядок встреч, а не маршрут.{filteredVisits.length === 1 ? ' Для линии нужно еще одно событие.' : ''}</p></div>}
             </div>
@@ -215,7 +250,7 @@ function MemoryApp({ profile, warning, onSignOut }) {
                   {visit.id === savedVisitId && <Alert className="success" role="status"><AlertDescription className="message-copy">{notice}</AlertDescription></Alert>}
                   <time dateTime={visit.localDateTime}>{dateLabel(visit.localDateTime)}</time><h3>{visit.title || 'Без названия'}</h3>
                   {!!visit.personIds.length && <ul className="visit-people" aria-label="Участники">{visit.personIds.map((id) => data.people.find((person) => person.id === id)).filter(Boolean).map((person) => <li key={person.id}><PersonLabel person={person} /></li>)}</ul>}
-                  {visit.note && <p className="visit-note">{visit.note}</p>}<MediaGallery visit={visit} />
+                  {visit.note && <p className="visit-note">{visit.note}</p>}<MediaGallery visit={visit} readAttachments={readAttachments} />
                   <div className="visit-actions"><Button variant="outline" type="button" disabled={saving || processing || deleting} id={`edit-${visit.id}`} aria-label={`Редактировать: ${visit.title || 'Без названия'}, ${dateLabel(visit.localDateTime)}`} onClick={(event) => startEdit(visit, event.currentTarget)}>Редактировать</Button><Button variant="outline" type="button" disabled={saving || processing || deleting} id={`delete-${visit.id}`} aria-label={`Удалить: ${visit.title || 'Без названия'}, ${dateLabel(visit.localDateTime)}`} onClick={(event) => askDelete(visit, event.currentTarget)}>Удалить</Button></div>
                 </Card>
               </li>)}</ol>
@@ -226,19 +261,20 @@ function MemoryApp({ profile, warning, onSignOut }) {
             </>}
           </>}
         </div>}
-        {view !== 'form' && <footer className="panel-footer">Данные и вложения хранятся в этом браузере. Демо-вход не защищает доступ. Очистка данных сайта удалит дневник.</footer>}
+        {view !== 'form' && <footer className="panel-footer">Записи и вложения хранятся в приватном Supabase. Старый локальный дневник сохранен отдельно.</footer>}
       </aside>
     </main>
-    <dialog ref={deleteDialog} className="delete-dialog" aria-busy={deleting} aria-labelledby="delete-title" aria-describedby="delete-description" onCancel={(event) => { if (deleting) event.preventDefault(); }} onClose={() => { setDeleteTarget(null); setDeleteError(''); returnActionFocus(); }}>
+    <dialog ref={deleteDialog} className="delete-dialog" aria-busy={deleting} aria-labelledby="delete-title" aria-describedby="delete-description" onCancel={(event) => { event.preventDefault(); if (!deleting) cancelDelete(); }} onClose={() => { setDeleteTarget(null); setDeleteError(''); returnActionFocus(); }}>
       <h2 id="delete-title">Удалить посещение?</h2>
       {deleteTarget && <p className="delete-memory-name">{deleteTarget.title || 'Без названия'} · {dateLabel(deleteTarget.localDateTime)}</p>}
-      <p id="delete-description">Это посещение и его фото и видео будут удалены из этого браузера. Отменить удаление будет нельзя. Другие посещения и люди останутся.</p>
+      <p id="delete-description">Это посещение и его фото и видео будут удалены из вашего облачного дневника. Отменить удаление будет нельзя. Другие посещения и люди останутся.</p>
       {deleteError && <p className="field-error" role="alert">{deleteError}</p>}
-      <div className="action-buttons"><Button ref={deleteCancel} variant="outline" type="button" autoFocus disabled={deleting} onClick={() => deleteDialog.current.close()}>Отмена</Button><Button type="button" className="primary" disabled={deleting} onClick={confirmDelete}>{deleting ? 'Удаляем…' : deleteError ? 'Повторить удаление' : 'Удалить посещение'}</Button></div>
+      <div className="action-buttons"><Button ref={deleteCancel} variant="outline" type="button" autoFocus disabled={deleting} onClick={cancelDelete}>Отмена</Button><Button type="button" className="primary" disabled={deleting} onClick={confirmDelete}>{deleting ? 'Удаляем…' : deleteError ? 'Повторить удаление' : 'Удалить посещение'}</Button></div>
     </dialog>
   </div>;
 }
 export default function App() {
-  const { profile, warning, signIn, signOut } = useDemoProfile();
-  return profile ? <MemoryApp profile={profile} warning={warning} onSignOut={signOut} /> : <DemoGate onSignIn={signIn} />;
+  const { profile, generation, ready, warning, signIn, signOut } = useCloudProfile();
+  if (!ready) return <main className="login-page"><p role="status">Восстанавливаем сессию…</p></main>;
+  return profile ? <MemoryApp key={`${profile.id}:${generation}`} profile={profile} generation={generation} warning={warning} onSignOut={signOut} /> : <DemoGate onSignIn={signIn} warning={warning} />;
 }

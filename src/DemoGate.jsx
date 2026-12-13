@@ -1,43 +1,41 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Orbit } from 'lucide-react';
 import { Button } from './components/ui/button.jsx';
 import { Input } from './components/ui/input.jsx';
 import { Label } from './components/ui/label.jsx';
-const KEY = 'memory-map-demo-profile';
-export function useDemoProfile() {
-  const [profile, setProfile] = useState(() => {
-    try { const saved = JSON.parse(localStorage.getItem(KEY)); return typeof saved?.name === 'string' && saved.name.trim().length >= 2 ? { name: saved.name.slice(0, 40) } : null; } catch { return null; }
-  });
-  const [warning, setWarning] = useState('');
-  function signIn(name) {
-    const next = { name: name.trim() };
-    try { localStorage.setItem(KEY, JSON.stringify(next)); setWarning(''); }
-    catch { setWarning('Браузер не сохранил демо-вход. После обновления страницы потребуется войти снова.'); }
-    setProfile(next);
-  }
-  function signOut() {
-    try { localStorage.removeItem(KEY); } catch { /* Current UI still signs out; no security guarantee is made. */ }
-    setProfile(null);
-  }
-  return { profile, warning, signIn, signOut };
+import { authState, subscribeAuth, initializeAuth, signIn, signOut, cloudError } from './cloud-auth.js';
+export function useCloudProfile() {
+  const [state, setState] = useState(authState);
+  useEffect(() => { const off = subscribeAuth(setState); initializeAuth().then(() => setState(authState())); return off; }, []);
+  const user = state.session?.user;
+  return { profile: user ? { id: user.id, name: user.user_metadata?.alias ? `Тестовый аккаунт ${user.user_metadata.alias}` : 'Мой аккаунт' } : null,
+    generation: state.generation, ready: state.ready, warning: state.warning, signIn, signOut };
 }
-export default function DemoGate({ onSignIn }) {
-  const [name, setName] = useState('');
+export default function DemoGate({ onSignIn, warning }) {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
   const field = useRef(null);
-  function submit(event) {
+  async function submit(event) {
     event.preventDefault();
-    if (name.trim().length < 2) { setError('Введите имя от 2 до 40 символов.'); field.current?.focus(); return; }
-    onSignIn(name);
+    if (busy) return;
+    if (!email.trim() || !password) { setError('Введите email и пароль выданного аккаунта.'); field.current?.focus(); return; }
+    setBusy(true); setError('');
+    try { await onSignIn(email, password); setPassword(''); }
+    catch (failure) { setError(cloudError(failure)); }
+    finally { setBusy(false); }
   }
   return <main className="login-page"><section className="login-card" aria-labelledby="login-title">
     <span className="login-orbit" aria-hidden="true"><Orbit size={48} /></span>
     <p className="eyebrow">Карта воспоминаний</p><h1 id="login-title">Ваша маленькая вселенная</h1>
     <p className="muted">Места, люди и моменты, к которым хочется вернуться.</p>
-    <form onSubmit={submit} noValidate><Label htmlFor="demo-name">Имя профиля</Label><Input ref={field} id="demo-name" name="demoName" value={name} maxLength={40} autoComplete="nickname" placeholder="Как вас называть?" onChange={(event) => { setName(event.target.value); setError(''); }} aria-invalid={!!error} aria-describedby={`demo-explanation${error ? ' demo-name-error' : ''}`} />
-      {error && <p className="field-error" id="demo-name-error" role="alert">{error}</p>}
-      <Button type="submit" className="primary full-width">Войти в демо</Button>
+    <form onSubmit={submit}><Label htmlFor="login-email">Email</Label><Input ref={field} id="login-email" name="email" type="email" value={email} autoComplete="username" required disabled={busy} onChange={event => { setEmail(event.target.value); setError(''); }} />
+      <Label htmlFor="login-password">Пароль</Label><Input id="login-password" name="password" type="password" value={password} autoComplete="current-password" required disabled={busy} onChange={event => { setPassword(event.target.value); setError(''); }} />
+      {error && <p className="field-error" role="alert">{error}</p>}
+      {warning && <p className="field-hint" role="status">{warning}</p>}
+      <Button type="submit" disabled={busy} className="primary full-width">{busy ? 'Входим…' : 'Войти'}</Button>
     </form>
-    <p className="field-hint" id="demo-explanation">Это демонстрационный вход без проверки личности. Один локальный дневник хранится в этом браузере. Имя не создает отдельный аккаунт, пароль не нужен.</p>
+    <p className="field-hint">Вход в выданный тестовый аккаунт. Записи и вложения хранятся в Supabase и доступны только владельцу. Старый локальный дневник сохранен отдельно и автоматически не переносится.</p>
   </section></main>;
 }
