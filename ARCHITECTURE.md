@@ -1,5 +1,13 @@
 # Архитектура: локальный ИДЗ1 и проект Supabase ИДЗ2
 
+## Публичное развертывание, 13 декабря 2026
+
+React/Vite bundle размещен на Cloudflare Pages Free, https://memory-map-jctspr.pages.dev/. GitHub Actions на main последовательно выполняет test → release-artifact → deploy. Mocked builds изолированы в .e2e-dist; настоящий dist строится один раз с public repo vars, тестируется в prebuilt режиме, получает commit/hash manifest и передается между jobs как immutable artifact. Wrangler 4.173.1 работает только на runner вне checkout, без rebuild. После upload проверяются manifest и все публичные файлы; Pages canonical /index.html → / учтен без разрешения произвольных redirects. Независимого Git-autodeploy у Pages нет.
+
+Только deploy-step доверенного main получает ограниченные Cloudflare secrets. Test passwords/privileged Supabase keys в CI/клиент не входят. Существующий backend остается Supabase Free, JWT gateway/Auth/getUser/RLS включены. Точный Edge allowlist: local 127.0.0.1:8766 и основной HTTPS-origin. Preview-origin отклоняется. Stadia использует один точный domain authentication, без client API key/wildcard. Auth password flow не использует redirects.
+
+[Текущий manifest](https://memory-map-jctspr.pages.dev/release.json), [публичная приемка](docs/public-release-checks-2026-12-13.md), [ограничения медиа](docs/supabase-contract-2026-12-12.md). Далее сохранено описание прежних этапов и модели.
+
 ## Текущий этап: UI Supabase, 13 декабря 2026
 
 Прямым поручением разрешены код приложения и локальный запуск/приемка существующего тестового Supabase, без новых зависимостей/skills/субагентов/платных услуг. Прежние запреты UI относятся к предыдущим этапам. Интегрированы настоящий email/password вход, отдельная восстанавливаемая/обновляемая Auth-сессия, owner-bound RPC-адаптер, участники, медиа через Edge и JWT download, recover/cleanup/pending/revision, caps 15 728 640/50 000 000/300 000 000 и Europe/Moscow. Нет регистрации/новых продуктовых функций, прямой Storage-записи или fallback в общий IndexedDB.

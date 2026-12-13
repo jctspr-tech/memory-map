@@ -1,80 +1,68 @@
-# Публичный выпуск и CI/CD, 13 декабря 2026
+# Публичный выпуск и приемка, 13 декабря 2026
 
-## HTTPS опубликован, приемка продолжается, 13 декабря
+[Приложение](https://memory-map-jctspr.pages.dev/) · [репозиторий](https://github.com/jctspr-tech/memory-map) · [принятый CI с deploy](https://github.com/jctspr-tech/memory-map/actions/runs/49136368789) · [текущая версия и hashes](https://memory-map-jctspr.pages.dev/release.json) · [workflow](https://github.com/jctspr-tech/memory-map/actions/workflows/ci.yml)
 
-Первый deploy загрузил проверенный artifact на https://memory-map-jctspr.pages.dev/ (commit `9a2a94ed43f26f341f791a33911cfa5aa283d129`). [CI 49135796471](https://github.com/jctspr-tech/memory-map/actions/runs/49135796471) завершился failure только на HTTP-проверке: Pages штатно делает 308 /index.html → /. Manifest/JS/CSS/оба шрифта совпали. Проверка исправлена на канонический / с сохранением точного SHA-256 и запрета иных redirects; ее реальный повтор подтвердил все пять публичных файлов. Готовность CI с deploy еще не заявляется до нового success run.
+Публичный выпуск выполнен и принят в описанных ниже границах. Контрольная версия приемки `6e83bee9ac4888c876178f61781896f7cb12b72c`: jobs test/release-artifact/deploy — success. Последующие документационные commits проходят тот же pipeline; текущую версию определяет публичный manifest, а не сохраненная в этом отчете историческая строка. Обновление документации не является новой продуктовой функцией.
 
-Существующий Supabase обновлен только по CORS. Обе одноименные protocol.mjs в hosted пакете содержат тот же проверенный код; до изменения обе совпадали с прежним протоколом, кроме новой allowlist. Первое обновление затронуло не импортируемую копию, фактические пробы выявили 403 и это исправлено до live QA. Новый MMP_ALLOWED_ORIGINS содержит ровно http://127.0.0.1:8766 и https://memory-map-jctspr.pages.dev. Реальные OPTIONS: 204/точный ACAO для обоих, 403/без ACAO для foreign/lookalike/preview/null. POST с public anon JWT получает 401 при правильном ACAO: пользовательская Auth по-прежнему обязательна. SQL/RLS/JWT gateway не менялись; новой мутации дневника/unknown еще не было.
+## Площадки и условия
 
-Stadia остается на login: реальная доменная авторизация/тайлы и публичный A/B-сценарий еще не приняты. Нельзя считать доступную страницу и совпавшие hashes полной публичной приемкой. Следующий CI должен завершить tests → release-artifact → deploy → проверку всех файлов, затем публичный A/B и карта.
-
-
-## Cloudflare настроен, первый HTTPS deploy выполняется, 13 декабря
-
-В текущем Cloudflare-аккаунте подтвержден план Free, до создания проектов не было. После временного unknown error создан ровно один Pages Direct Upload `memory-map-jctspr`, production branch main, source/Git connection отсутствует. Целевой URL https://memory-map-jctspr.pages.dev/ еще не принят как работающий сайт. Платежное средство/платный upgrade/домены не подключались.
-
-С отдельным подтверждением пользователя создан токен только Cloudflare Pages: Edit для одного аккаунта, срок до 13 марта 2027. Проверены active и доступ к созданному проекту. Token/account ID сохранены только в GitHub Actions secrets; значение не печаталось и не сохранялось в локальный файл. Передача через одноразовую loopback-форму; первая попытка отвергнута Origin guard до внешних действий, после исправления Referrer-Policy same-origin прошла. Repo vars содержат только публичные config/имя проекта/URL. Временный приемник закрывается после передачи.
-
-Deploy-job использует согласованный Wrangler 4.173.1 только в отдельном каталоге runner, без локальной установки и без dependencies приложения; получает тот же release artifact, сверяет manifest/config/hash и ничего не пересобирает. Последний успешный CI без deploy остается отдельным свидетельством; новый CI с deploy требуется дождаться. CORS код и точный публичный allowlist сейчас готовятся в существующем Supabase; JWT gateway/Auth/getUser/RLS сохраняются. Stadia все еще показывает login; регистрация/домен и реальные тайлы остаются непринятыми.
-
-
-## Публичный Git и CI подтверждены, HTTPS ожидает входа, 13 декабря
-
-Публичный [репозиторий](https://github.com/jctspr-tech/memory-map) содержит пять коммитов на `main`, текущий опубликованный SHA `c181510496860c6f70d045d04ce503c3af730804`. [GitHub Actions](https://github.com/jctspr-tech/memory-map/actions/runs/49133499378) фактически завершился success: test и release-artifact зеленые. Это CI/артефакт, еще не публикация сайта. Весь публикуемый main проверен перед push: 5 commits/125 unique blobs, известных credentials/личного email/путей пользователя не найдено; все author/committer email noreply. Отправлен только main, backup bundle и внутренние refs Codex остались локально.
-
-Скачанный CI artifact проверен независимо: sourceDirty=false, пять файлов, commit/SHA-256 соответствуют manifest, artifactSha256 `e3525974c36128b29850aec614c403d439acc4815b5c10ffcbabc8a529e11a4a`. Точные исходные build-файлы не изменились относительно локальной проверки.
-
-Wrangler отдельно согласован пользователем только в deploy-job, версия **4.173.1**, без локальной установки/изменения dependencies приложения. Локально добавлен deploy-job после release-artifact с download/hash gate, установкой CLI вне checkout до передачи credentials, отдельным шагом Pages upload без rebuild, защитой от устаревшего commit и HTTP-проверкой manifest/каждого файла. Эти новые изменения пока не закоммичены/не отправлены: имя Free Pages-проекта, URL и минимальные Cloudflare secrets еще не настроены. Deploy не запускался.
-
-Cloudflare Dashboard и Stadia открыты на страницах входа. Сейчас нужен ручной вход/завершение Free-регистрации, CAPTCHA/email/terms при запросе сервиса. Общие решения Cloudflare Pages Free/GitHub Actions/Stadia Free/noreply/Wrangler уже подтверждены. После возврата управления: проверить реальные Free-аккаунты и отсутствие дублей, создать Pages Direct Upload без независимого Git-autodeploy, настроить точный домен/CORS/Stadia, финализировать CI deployment и публичную A/B-приемку. Публичный HTTPS URL/deployment пока отсутствуют. Backend/unknown/старый IndexedDB не менялись.
-
-
-Статус: **выпуск выполняется, HTTPS еще не принят**. Cloudflare Pages Free, GitHub Actions, Stadia Free и замена email прямо подтверждены пользователем. Создан [публичный репозиторий](https://github.com/jctspr-tech/memory-map); app/успешный Actions run/deployed SHA еще не получены. Страницы Cloudflare и Stadia требуют пользовательского входа. Исходная история сохранена в исключенном локальном bundle; публичный корень b438fc7ce93b4a2bbec663525884d93d3802ba64 содержит то же дерево с noreply и исходными временами. Новые commits группируют реальные накопленные изменения; промежуточные commits не объявляются отдельно принятыми. Нижние пункты ожидания выбора описывают предыдущую подготовку. [Санитизированные результаты](public-release-results-2026-12-13.json). Не использовать этот отчет как подтверждение публичной приемки.
-
-## Предложенные бесплатные площадки
-
-- GitHub: авторизованный личный аккаунт `jctspr-tech`, планируемый публичный репозиторий `memory-map`; в проверенном списке его еще нет. Стандартные runner в публичном репозитории бесплатны. Предусмотрен `ubuntu-24.04`, без larger runner, кеша и платных дополнений; artifact хранится один день. [Billing](https://docs.github.com/en/actions/concepts/billing-and-usage).
-- Cloudflare Pages Free: предложен Direct Upload готового проверенного `dist`, без отдельного Git-autodeploy. До 20 000 файлов, 25 MiB на файл; текущий artifact содержит пять файлов плюс manifest. Создание/вход/план/лимиты конкретного аккаунта еще не проверены. [Limits](https://developers.cloudflare.com/pages/platform/limits/), [Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/).
-- Stadia Free: 200 000 credits/месяц, стандартные basemaps, без коммерческого использования и дополнительного расхода сверх лимита. Новая регистрация включает 14-дневный trial, затем Free без upgrade; платежное средство не требуется. Нужна доменная авторизация существующей Alidade Smooth Dark, без ключа в bundle. Регистрация еще не согласована и не выполнена. [Pricing](https://stadiamaps.com/pricing/), [domain authentication](https://docs.stadiamaps.com/authentication/#domain-based-authentication).
-- Существующий выделенный Supabase Free сохраняется. Другой backend/новые аккаунты/люди/бакеты не создаются.
-
-## Изменения подготовки
-
-`.github/workflows/ci.yml` написан вручную: `npm ci --ignore-scripts` → полный/runtime audit → Node → SQL-static → pinned Chromium headless shell с системными библиотеками → шесть mocked production-browser checks, включая два smoke. Node 24.21.0, Playwright из lockfile 1.66.0; actions закреплены полными SHA официальных v6/v7 tags. PR не получает deploy/live secrets, используется `pull_request`, не `pull_request_target`.
-
-На доверенном `main` после test-job: отдельный `release-artifact` собирает настоящий public config из repo vars ровно один раз, проверяет release.json, запускает mocked browser против готового `dist`, повторно сверяет hashes и сохраняет именно этот artifact. Нужны `VITE_SUPABASE_URL` и `VITE_SUPABASE_ANON_KEY`; privileged key/пароли там запрещены. Workflow пока не запускался. Deploy-job будет добавлен после согласования площадки и доступа.
-
-`e2e/serve.mjs` строит mock/live тестовые сборки в `.e2e-dist`, не перезаписывая release `dist`. `E2E_PREBUILT=1` вообще не запускает сборку. `E2E_PORT=8767` сохраняет dev 8766. `E2E_BASE_URL=https://точный-origin/` требует live и A/B, не запускает локальный сервер. В live добавлены прямые browser B/anon/public-file запросы собственного A-фото; новые live-пробы пока не выполнялись. Safe reporter, отсутствие trace/video/screenshots/storageState/error-context сохранены.
-
-`scripts/check-release.mjs` проверяет именно существующий backend, наличие публичного config в JS, отсутствие fake/privileged JWT/ключей/приватных путей/symlinks/source maps и недопустимых файлов; фиксирует commit, sourceDirty, размер и SHA-256 всех файлов. CI запрещает dirty checkout; локальный подготовительный manifest явно помечен sourceDirty=true. Это ограниченная защита состава, не доказательство всей безопасности приложения. Manifest предварительного локального прогона указывает текущий HEAD, но рабочая копия еще не закоммичена, поэтому это не опубликованный commit-artifact.
-
-CORS минимально расширен локально до списка точных HTTPS/loopback origins через `MMP_ALLOWED_ORIGINS` (JSON array), с совместимостью прежнего singular `MMP_ALLOWED_ORIGIN`. Wildcard/пути/credentials/insecure remote origins отвергаются. JWT/Auth/RLS/SQL не ослаблены. Развернутая функция и настройки Supabase пока не менялись.
-
-В документации 87 ссылок на исключенные изображения/три локальных документа заменены явными пометками «локальный архив, не публикуется». Оригиналы документов остаются в исключенном `work/public-release/doc-originals`, сами изображения не удалены/не добавлены в Git. Изменены только ссылки, токены DESIGN/приложение/CSS/Manrope/карта сохранены.
-
-## Выполнено локально
-
-| Проверка | Фактический результат |
+| Сервис | Фактическое состояние |
 | --- | --- |
-| Node | 45/45, включая 42 прежних и три новых проверки CORS/release gate |
-| SQL-static | PASS: 20 функций, 7 RLS-таблиц, 5 service RPC; только структура |
-| Отдельная mock production-сборка | 6/6 PASS, 8767, собственный build+preview `.e2e-dist` |
-| Release build с настоящим public config | PASS, пять файлов приложения |
-| Prebuilt release browser | 6/6 PASS, 8767, без rebuild, APIs/тайлы mocked |
-| Release hash до/после browser | Одинаковый `e3525974c36128b29850aec614c403d439acc4815b5c10ffcbabc8a529e11a4a` |
-| Полный/runtime npm audit | 0/0 на момент проверки |
-| Git scan | 0 точных известных credentials в 99 кандидатах и 58 уникальных blobs первого коммита; повторить после финальных правок |
-| Прежние backend unknown | Не открывались/не изменялись, новых live-мутаций нет |
+| GitHub | Публичный jctspr-tech/memory-map; стандартный ubuntu-24.04 runner, Node 24.21.0; artifact retention 1 день, кеш не включен |
+| Cloudflare | Подтвержден Current plan Free; один Pages Direct Upload memory-map-jctspr, main, без Git connection; платежные данные/upgrade не добавлялись |
+| Stadia | Существующая Default Property; точный memory-map-jctspr.pages.dev, wildcard=false, API keys=0; trial до 27 декабря и $0 invoice, платное продление не включалось |
+| Supabase | Прежний выделенный Free backend ggjumoklbfiqssvabewt; новых проектов/аккаунтов/бакетов нет |
 
-Разработка проверки CORS первоначально выявила, что URL parser принимает wildcard hostname; добавлен явный запрет `*`. Проверка bundle первоначально приняла строковый префикс защитного кода `sb_secret_` за ключ; правило уточнено до токена с содержимым, отрицательный тест сохранен. После исправлений проверки прошли. Повторные браузерные прогоны вызваны новым prebuilt режимом, retry runner остается 0.
+[Cloudflare limits](https://developers.cloudflare.com/pages/platform/limits/): Free допускает 20 000 файлов, 25 MiB на файл; release содержит пять файлов плюс manifest. [GitHub billing](https://docs.github.com/en/actions/concepts/billing-and-usage): стандартные runner публичного repo бесплатны. По [Stadia pricing](https://stadiamaps.com/pricing/) после бесплатного trial остается Free без upgrade: некоммерческое использование, 200 000 credits/месяц, дополнительный расход не подключен. Произвольный внешний outage/блокировка провайдера не исключены; сайт реально открывался из сети пользователя и из GitHub runner.
 
-## До завершения публичной приемки
+## Связь Git, CI и артефакта
 
-1. Получить решения о хостинге, Stadia и публичном email. Проверить конкретные Free-аккаунты/ресурсы и отсутствие дублей; при необходимости пользователь выполняет вход/CAPTCHA.
-2. Окончательно проверить публичный состав/всю историю, сделать реальные осмысленные commits без выдуманной хронологии, создать repo/remote и push; прежний снимок сохранять локально при смене email.
-3. Настроить конкретный deploy только после успешных тестов готового artifact, передавать только необходимые host credentials в deploy-job. Получить успешный реальный Actions run и связь commit/hash/deploy.
-4. Разрешить точный HTTPS-origin Edge/Auth и домен Stadia. Сохранить loopback 8766 осознанно; JWT gateway/Auth/getUser/RLS оставить включенными. Примененную SQL 001 не переписывать.
-5. На домене подтвердить A create/существующий участник/PNG/фото/reload, B не видит A и не читает файл, anon/private/public-file, delete cancel/confirm и полный baseline/unknown. Принять настоящие географические тайлы/атрибуцию, узкий экран/управление/ресурсы и отсутствие приватных файлов. До этих действий публичная версия не принята.
-6. OS-picker остается ручной проверкой пользователя. Пароли проверяющим передать отдельно приватно, в README их нет. Форму сдачи/сообщения не отправлять. Peer review двух назначенных работ до **18 декабря 2026**.
+Контрольный GitHub production deployment 8515918203 — success, URL основного сайта. Cloudflare version URL https://89acd7de.memory-map-jctspr.pages.dev соответствует проверенному artifact, но для сценариев используется только основной origin: preview-origin не разрешен в Edge.
 
-Граница медиа остается: по одному прежнему cancelled_pending/in_flight у A/B, 15 728 640 байт каждому; неизвестные объекты/резервы не сбрасываются. Полная автоматическая уборка и строгая физическая квота не гарантированы.
+Artifact ID 16685786078, name release-dist-6e83bee9ac4888c876178f61781896f7cb12b72c; archive digest `cf362e9cf5efb6a9cb0cc0d33cc2efbfa950567c2402c35eaff15e8b4d81fa96`, file-manifest hash `75a1fa33880d740db7bdca80190aea6fb4dfdc3763ac34f17e57c72c4f016506`. Build/check/prebuilt-browser/download/deploy/HTTP-check используют один artifact. sourceDirty=false, backend/config проверены, fake bundle не допускается.
+
+Wrangler 4.173.1 установлен только в отдельном временном каталоге runner, без локальной установки и dependencies приложения. Cloudflare token только Pages: Edit в одном аккаунте, до 13 марта 2027, сохранен в GitHub Actions secrets. Credentials передаются только upload-step после установки CLI. Test passwords/privileged Supabase keys в CI не передавались. PR, включая forks, не входит в release/deploy path. Публикация старого commit после нового main отклоняется.
+
+## Что реально прошло
+
+| Проверка | Результат и граница |
+| --- | --- |
+| Воспроизводимая установка | npm ci --ignore-scripts; lock воспроизведен без изменения версий |
+| Полный/runtime audit | 0/0 в реальном CI; не полный аудит приложения |
+| Node | 45/45, включая 42 прежних, два CORS и один release gate; API подменены |
+| SQL-static | 20 functions, 7 RLS tables, 5 service RPC; только структура |
+| Production mocked browser | 6/6, два smoke включены; отдельный .e2e-dist |
+| Настоящий release bundle | Одна сборка, 6/6 prebuilt mocked browser; hashes не менялись |
+| Публичные файлы | Все пять файлов совпали с manifest; настоящий config, sourceDirty=false |
+| HTTPS A/B live | 1/1, retry 0, genuine Auth/RPC/Edge/Storage, отдельный чистый context |
+| Прямой доступ к A-фото | B/anon/public-file: 400/400/400; owner bytes/SHA-256 совпали |
+| CORS | local/public exact: 204/ACAO, foreign/lookalike/preview/null: 403 без ACAO; отдельные POST с настоящим A JWT от foreign/lookalike/preview также получили 403/MMP_ORIGIN |
+| JWT gateway | Settings ON, Save changes disabled; invalid JWT: 401/UNAUTHORIZED_INVALID_JWT_FORMAT |
+| Карта после Stadia domain setup | 16 настоящих browser tiles 200/decoded; один tile просмотрен как география Москвы; без mock |
+| UI/resources | 1280×800 и 390×844, scrollWidth=clientWidth; Manrope; поля/действия формы, cancel/logout; четыре JS/CSS/font ресурса 200 |
+| Атрибуция | Видима, со ссылками Leaflet/Stadia Maps/OpenMapTiles/OpenStreetMap |
+| Приватные HTTP paths | .env/.git/work/outputs/src/server-source вернули обычный SPA HTML; известных приватных значений нет |
+
+Live выполнил вход A, выбор существующего участника, создание одной маркированной записи с PNG 68 байт, будущую дату без мутации/потери черновика, фото/Escape/focus, download hash, reload, B без записи A, повторный вход A, delete-cancel/confirm. Trace/video/screenshots/storageState/error-context отключены. OS-picker не проверяется setInputFiles.
+
+A/B вернулись к полному diary/recovery baseline: visits=places=0, people=2/1, charged=15 728 640 каждому, pending=1 каждому. Прежние unknown IDs/состояния/файлы/резервы не изменились. Cleanup только собственных известных IDs; потерянный finalize сначала recover, committed не cancel. Новых людей/аккаунтов не создавали, 50 MB stress не повторяли. Read-only карта/форма не сохраняла новые записи.
+
+## Git, секреты и сохранность
+
+Исходный снимок 688f9a2 сохранен в исключенном локальном bundle, вне публикуемых refs. Публичный корень b438fc7ce93b4a2bbec663525884d93d3802ba64 имеет то же дерево/времена с noreply из подтвержденных GitHub ID/login. Глобальные настройки Git не менялись. Новые commits группируют реальный backend/UI/tests/docs; выдуманной прошлой хронологии и утверждений о проверке промежуточных commits нет. Push — только явный main, без backup refs/tags/Codex refs.
+
+Перед первым push проверены 5 commits/125 unique blobs и известные credentials/email/пользовательские пути; совпадений нет. Следующие commits проверялись отдельно. Финальный pre-commit scan: 101 кандидатов и 7 существующих commits/140 уникальных blobs, 0 known/private-pattern/JWT/path совпадений, 0 отсутствующих Markdown paths; metadata author/committer noreply. После создания итогового commit вся публикуемая история повторно проверяется до push. Это ограниченный known-value/path scan, не доказательство отсутствия всех возможных секретов. Work/outputs/env/dist/auth state/медиа исключены; имена/пароли A/B не опубликованы. Cloudflare token не печатался/не сохранялся в локальный файл; одноразовый loopback receiver завершен.
+
+87 ссылок на исключенные изображения/локальные архивы помечены «локальный архив, не публикуется», сами материалы сохранены на диске. Публичные Markdown-ссылки проверяются по Git-составу. История QA не переименована в новую приемку. Src/UI/CSS/Manrope/карта и старый storage.js сохранены; небольшой diff generated CSS между документационными builds объяснен неиспользуемым utility .fixed из сканирования документации Tailwind. Каждый текущий artifact принимается самостоятельно.
+
+## Исправленные проблемы этапа
+
+Первый Pages create вернул transient unknown error; перед повтором подтвержден пустой список, затем создан ровно один проект. Первый deploy CI 49135796471 прошел upload, но post-deploy check отклонил штатный 308 /index.html → /. Проверка переведена на канонический / с точным hash и запретом других redirects; CI 49136368789 полностью success.
+
+Hosted пакет Supabase содержал две одноименные protocol.mjs. После обновления первой реальный CORS probe выявил 403; вторая импортируемая копия оказалась побайтово прежним протоколом. Обе получили только проверенный CORS diff, после чего реальные probes прошли. SQL/Auth/getUser/RLS не менялись. Временное переключение несохраненной Settings-формы после чтения еще загружавшегося UI отменено без Save; сохраненный JWT gateway ON подтвержден отдельно. Временный read-only surface probe исправил собственные шаги выбора точки/имя cancel; приложение для прохождения не менялось.
+
+## Материалы и оставшееся
+
+[Материалы сдачи](submission-idz2-2026-12-13.md), [команды запуска/тестов](../README.md), [санитизированные результаты](public-release-results-2026-12-13.json), [медиа-контракт](supabase-contract-2026-12-12.md).
+
+Обычный OS file picker требует ручной проверки пользователя. Две peer review до 18 декабря 2026 и отправка формы остаются за пользователем. Проверяющим войти в выданные A/B аккаунты, полученные отдельно приватно. Не обещаются оценка, полная автоматическая очистка и строгая физическая квота. Не выполнялись полный скринридер-аудит/все кодеки/повторный 50 MB stress. Платные услуги/домен/overage не подключались. Сообщения преподавателю и форма сдачи не отправлялись.

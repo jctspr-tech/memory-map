@@ -1,52 +1,24 @@
 # Передача работы: ИДЗ2 «Публикация и тесты»
 
-## HTTPS опубликован, приемка продолжается, 13 декабря
+## Публичный выпуск и CI/CD: принят 13 декабря 2026
 
-Первый deploy загрузил проверенный artifact на https://memory-map-jctspr.pages.dev/ (commit `9a2a94ed43f26f341f791a33911cfa5aa283d129`). [CI 49135796471](https://github.com/jctspr-tech/memory-map/actions/runs/49135796471) завершился failure только на HTTP-проверке: Pages штатно делает 308 /index.html → /. Manifest/JS/CSS/оба шрифта совпали. Проверка исправлена на канонический / с сохранением точного SHA-256 и запрета иных redirects; ее реальный повтор подтвердил все пять публичных файлов. Готовность CI с deploy еще не заявляется до нового success run.
+Публичное приложение: [https://memory-map-jctspr.pages.dev/](https://memory-map-jctspr.pages.dev/). Репозиторий: [jctspr-tech/memory-map](https://github.com/jctspr-tech/memory-map). [Принятый CI с deploy](https://github.com/jctspr-tech/memory-map/actions/runs/49136368789) для `6e83bee9ac4888c876178f61781896f7cb12b72c`. Текущий опубликованный commit и SHA-256 файлов всегда доступны в [release.json](https://memory-map-jctspr.pages.dev/release.json), последующие документационные commits проходят тот же [workflow](https://github.com/jctspr-tech/memory-map/actions/workflows/ci.yml) без повторной сборки в deploy-job.
 
-Существующий Supabase обновлен только по CORS. Обе одноименные protocol.mjs в hosted пакете содержат тот же проверенный код; до изменения обе совпадали с прежним протоколом, кроме новой allowlist. Первое обновление затронуло не импортируемую копию, фактические пробы выявили 403 и это исправлено до live QA. Новый MMP_ALLOWED_ORIGINS содержит ровно http://127.0.0.1:8766 и https://memory-map-jctspr.pages.dev. Реальные OPTIONS: 204/точный ACAO для обоих, 403/без ACAO для foreign/lookalike/preview/null. POST с public anon JWT получает 401 при правильном ACAO: пользовательская Auth по-прежнему обязательна. SQL/RLS/JWT gateway не менялись; новой мутации дневника/unknown еще не было.
+Пройдены 45 Node-проверок, SQL-static 20/7/5, шесть mocked production-browser (два smoke входят в шесть), полный/runtime npm audit 0. На настоящем HTTPS отдельно прошли A/B: вход, существующий участник, PNG 68 байт, будущая дата без мутации, save/photo/Escape/focus/reload, B без записи A и прямого доступа к фото, delete-cancel/confirm и полный возврат diary/recovery к baseline. Прямые B/anon/public-file GET A-фото: 400/400/400. Это реальные публичные проверки, CI mocks отдельно от них.
 
-Stadia остается на login: реальная доменная авторизация/тайлы и публичный A/B-сценарий еще не приняты. Нельзя считать доступную страницу и совпавшие hashes полной публичной приемкой. Следующий CI должен завершить tests → release-artifact → deploy → проверку всех файлов, затем публичный A/B и карта.
+После приемки A/B visits=places=0, people=2/1, charged=15 728 640 каждому, pending=1 каждому. Исходные unknown ID/состояния/файлы/резервы сохранены; полная автоматическая cleanup и строгая физическая квота не гарантированы. Старые IndexedDB/mock-profile и локальные медиа не открывались/не переносились.
 
+Cloudflare Pages Free использует один Direct Upload project `memory-map-jctspr`, без Git-autodeploy. Публикуется тот же проверенный artifact. Wrangler 4.173.1 установлен только в отдельном каталоге GitHub runner, до передачи токена; dependencies приложения не менялись. Cloudflare token ограничен Pages: Edit одним аккаунтом, истекает 13 марта 2027, хранится только в GitHub secrets. Пароли A/B остаются в доверенном локальном окружении; в CI/клиент они не передавались. Недоверенные PR не получают deploy secrets.
 
-## Cloudflare настроен, первый HTTPS deploy выполняется, 13 декабря
+Stadia domain authentication сохранена для одного `memory-map-jctspr.pages.dev`, Allow All Subdomains=false; использована созданная при регистрации Default Property, API-ключей нет. В кабинете бесплатный trial до 27 декабря 2026 и $0 invoice; платежное средство/платное продление/overage не подключались. По [официальным условиям](https://stadiamaps.com/pricing/) после trial остается Free, если не делать upgrade: некоммерческое использование, 200 000 credits/месяц. После настройки домена повторно прошли 16 реальных browser tile responses 200, декодирование географии, видимая атрибуция Leaflet/Stadia/OpenMapTiles/OpenStreetMap. Проверены 1280×800 и 390×844 без горизонтального overflow, Manrope, карта, доступность полей и действий формы.
 
-В текущем Cloudflare-аккаунте подтвержден план Free, до создания проектов не было. После временного unknown error создан ровно один Pages Direct Upload `memory-map-jctspr`, production branch main, source/Git connection отсутствует. Целевой URL https://memory-map-jctspr.pages.dev/ еще не принят как работающий сайт. Платежное средство/платный upgrade/домены не подключались.
+В Supabase сохранены JWT gateway ON, Auth/getUser и RLS. Реальный invalid JWT отвергнут gateway с 401; anon JWT не дает пользовательской сессии. CORS разрешает только `http://127.0.0.1:8766` и `https://memory-map-jctspr.pages.dev`: 204 с точным ACAO; foreign/lookalike/preview/null получают 403. Auth redirects не используются email/password сценарием; регистрация/сброс пароля не добавлялись.
 
-С отдельным подтверждением пользователя создан токен только Cloudflare Pages: Edit для одного аккаунта, срок до 13 марта 2027. Проверены active и доступ к созданному проекту. Token/account ID сохранены только в GitHub Actions secrets; значение не печаталось и не сохранялось в локальный файл. Передача через одноразовую loopback-форму; первая попытка отвергнута Origin guard до внешних действий, после исправления Referrer-Policy same-origin прошла. Repo vars содержат только публичные config/имя проекта/URL. Временный приемник закрывается после передачи.
+Осталось вне автоматической приемки: обычный OS file picker (setInputFiles его не доказывает), peer review двух назначенных работ до **18 декабря 2026** и самостоятельная отправка материалов пользователем. Пароли проверяющим передавать приватно. Форма сдачи/сообщения преподавателю не отправлялись, оценка не обещается. [Публичный отчет](docs/public-release-checks-2026-12-13.md), [материалы сдачи](docs/submission-idz2-2026-12-13.md).
 
-Deploy-job использует согласованный Wrangler 4.173.1 только в отдельном каталоге runner, без локальной установки и без dependencies приложения; получает тот же release artifact, сверяет manifest/config/hash и ничего не пересобирает. Последний успешный CI без deploy остается отдельным свидетельством; новый CI с deploy требуется дождаться. CORS код и точный публичный allowlist сейчас готовятся в существующем Supabase; JWT gateway/Auth/getUser/RLS сохраняются. Stadia все еще показывает login; регистрация/домен и реальные тайлы остаются непринятыми.
+## История предыдущих этапов
 
-
-## Публичный Git и CI подтверждены, HTTPS ожидает входа, 13 декабря
-
-Публичный [репозиторий](https://github.com/jctspr-tech/memory-map) содержит пять коммитов на `main`, текущий опубликованный SHA `c181510496860c6f70d045d04ce503c3af730804`. [GitHub Actions](https://github.com/jctspr-tech/memory-map/actions/runs/49133499378) фактически завершился success: test и release-artifact зеленые. Это CI/артефакт, еще не публикация сайта. Весь публикуемый main проверен перед push: 5 commits/125 unique blobs, известных credentials/личного email/путей пользователя не найдено; все author/committer email noreply. Отправлен только main, backup bundle и внутренние refs Codex остались локально.
-
-Скачанный CI artifact проверен независимо: sourceDirty=false, пять файлов, commit/SHA-256 соответствуют manifest, artifactSha256 `e3525974c36128b29850aec614c403d439acc4815b5c10ffcbabc8a529e11a4a`. Точные исходные build-файлы не изменились относительно локальной проверки.
-
-Wrangler отдельно согласован пользователем только в deploy-job, версия **4.173.1**, без локальной установки/изменения dependencies приложения. Локально добавлен deploy-job после release-artifact с download/hash gate, установкой CLI вне checkout до передачи credentials, отдельным шагом Pages upload без rebuild, защитой от устаревшего commit и HTTP-проверкой manifest/каждого файла. Эти новые изменения пока не закоммичены/не отправлены: имя Free Pages-проекта, URL и минимальные Cloudflare secrets еще не настроены. Deploy не запускался.
-
-Cloudflare Dashboard и Stadia открыты на страницах входа. Сейчас нужен ручной вход/завершение Free-регистрации, CAPTCHA/email/terms при запросе сервиса. Общие решения Cloudflare Pages Free/GitHub Actions/Stadia Free/noreply/Wrangler уже подтверждены. После возврата управления: проверить реальные Free-аккаунты и отсутствие дублей, создать Pages Direct Upload без независимого Git-autodeploy, настроить точный домен/CORS/Stadia, финализировать CI deployment и публичную A/B-приемку. Публичный HTTPS URL/deployment пока отсутствуют. Backend/unknown/старый IndexedDB не менялись.
-
-
-### Git и публикация: выполняется, 13 декабря
-
-Создан публичный [jctspr-tech/memory-map](https://github.com/jctspr-tech/memory-map), настроен только origin этого личного аккаунта. Первый снимок переписан только по email автора/коммиттера, дерево и исходные времена сохранены. Публичный корень `b438fc7ce93b4a2bbec663525884d93d3802ba64`, первоначальный `688f9a2` сохранен в исключенном локальном bundle и не публикуется. Новые коммиты группируют реальный накопленный backend, UI и тесты; это текущая группировка, без выдуманной прошлой истории или заявлений об отдельных проверках промежуточных commits. Git email локальный noreply, глобальный не изменен. Push/CI последуют после проверки всей публикуемой истории; HTTPS/deploy/публичная приемка пока не готовы.
-
-
-### Подтверждено пользователем для продолжения, 13 декабря
-
-Cloudflare Pages Free и GitHub Actions выбраны; регистрация Stadia Free/точный домен существующей карты разрешены. Email автора/коммиттера заменяется на подтвержденный GitHub noreply, оригинальная история сохраняется только локально вне публикуемых refs. Повторного общего разрешения на публикацию не требуется. Платные услуги/карта/upgrade/автопополнение запрещены. Страницы Cloudflare и Stadia требуют пользовательского входа. Приведенные ниже ожидания выбора относятся к завершенной подготовке.
-
-
-## Публичный выпуск и CI/CD: подготовка, 13 декабря 2026
-
-Публикация, Git и CI/CD прямо поручены. Предложены Cloudflare Pages Free + GitHub Actions, но конкретная площадка и Stadia registration ожидают ответа. GitHub доступен как `jctspr-tech`; ожидается решение о личном email автора в первом снимке перед push. Публичный репозиторий/remote/коммиты этого этапа/deploy пока не созданы.
-
-Подготовлены CI без secrets, отдельный `.e2e-dist`, prebuilt/external режимы Playwright и release.json с commit/hash/config gate. Добавлены CORS allowlist и две unit-проверки, проверка release gate. **45/45 Node, SQL-static 20/7/5, 6/6 mocked production-browser на отдельной сборке и еще 6/6 против неизменного release dist**, полный и runtime audit 0. Два smoke входят в шесть. Реальный Actions run и публичная приемка не выполнялись. Новая проверка B/anon/public-file подготовлена в live, еще не запускалась. Backend/deployed CORS не менялись.
-
-87 ссылок на исключенные локальные материалы явно помечены архивными, без публикации самих файлов. Известные credentials не найдены в 99 Git-кандидатах и 58 уникальных blobs первого коммита; это ограниченная проверка. Единственный замеченный personal-email вопрос относится к метаданным автора, решение ожидается. [Состояние подготовки](docs/public-release-checks-2026-12-13.md). Dev 8766 сохранен; моки запускались отдельно на 8767. Прежние unknown и данные браузера не открывались/не изменялись.
-
+Формулировки и ограничения ниже относятся к указанным этапам; актуальное состояние приведено выше.
 
 ## Текущий шаг: зависимости и production приняты локально, 13 декабря
 

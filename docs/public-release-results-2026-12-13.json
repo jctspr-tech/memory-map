@@ -1,17 +1,21 @@
 {
   "date": "2026-12-13",
-  "status": "first_https_deploy_hash_verified_ci_canonical_url_fix_pending",
+  "status": "public_release_accepted_with_documented_limits",
   "publicRepository": "https://github.com/jctspr-tech/memory-map",
   "publicApplication": "https://memory-map-jctspr.pages.dev/",
-  "successfulWorkflow": "https://github.com/jctspr-tech/memory-map/actions/runs/49133499378",
-  "deployment": null,
-  "candidateFilesScanned": 99,
+  "deployment": {
+    "githubDeploymentId": 8515918203,
+    "state": "success",
+    "environmentUrl": "https://memory-map-jctspr.pages.dev/",
+    "cloudflareVersionUrl": "https://89acd7de.memory-map-jctspr.pages.dev",
+    "previewCorsAllowed": false
+  },
+  "candidateFilesScanned": 101,
   "knownCredentialMatches": [],
   "localPathOrPersonalEmailFiles": [],
   "unpublishedMarkdownLinks": [],
-  "historyUniqueBlobs": 58,
+  "historyUniqueBlobs": 140,
   "historyCredentialMatches": [],
-  "authorEmailChoicePending": false,
   "checks": {
     "node": {
       "passed": 45,
@@ -54,17 +58,15 @@
   },
   "releaseArtifactHash": "e3525974c36128b29850aec614c403d439acc4815b5c10ffcbabc8a529e11a4a",
   "limitations": [
-    "Actual CI test and release-artifact passed; deployment and public acceptance remain pending",
-    "Deployed backend CORS unchanged",
-    "Stadia public domain not authorized",
-    "New live private-file probes not run",
     "OS file picker remains manual",
-    "Old unknown reservations unchanged; no strict physical quota guarantee"
+    "Two peer reviews and submission are user actions; peer review due 2026-12-18",
+    "Unknown reservations unchanged; strict physical quota and complete automatic cleanup not guaranteed",
+    "Specific path/known-value checks are not a full application security audit",
+    "Stadia Free is noncommercial and limited; free trial until 2026-12-27; Cloudflare CI token expires 2027-03-13"
   ],
   "npmCiIgnoreScripts": "passed; pinned dependencies unchanged",
   "publicRoot": "b438fc7ce93b4a2bbec663525884d93d3802ba64",
   "originalHistoryBackedUpLocally": true,
-  "publishedCommit": "c181510496860c6f70d045d04ce503c3af730804",
   "publishedHistoryScan": {
     "commits": 5,
     "uniqueBlobs": 125,
@@ -73,21 +75,20 @@
     "pushedRef": "refs/heads/main"
   },
   "ciArtifact": {
-    "id": 16684546004,
-    "name": "release-dist-c181510496860c6f70d045d04ce503c3af730804",
-    "archiveDigest": "sha256:e0ae7026bd938df8700a3824e06db9a1a93b869e8b495e7810bf528973f8d29c",
+    "id": 16685786078,
+    "name": "release-dist-6e83bee9ac4888c876178f61781896f7cb12b72c",
+    "archiveDigest": "sha256:cf362e9cf5efb6a9cb0cc0d33cc2efbfa950567c2402c35eaff15e8b4d81fa96",
     "files": 5,
-    "artifactSha256": "e3525974c36128b29850aec614c403d439acc4815b5c10ffcbabc8a529e11a4a",
-    "downloadedAndVerified": true
+    "artifactSha256": "75a1fa33880d740db7bdca80190aea6fb4dfdc3763ac34f17e57c72c4f016506",
+    "ciGateAndAllPublicFilesVerified": true
   },
   "wrangler": {
     "version": "4.173.1",
     "authorized": "CI deploy-job only",
     "installedLocally": false,
-    "deployJob": "configured, about to commit/run"
+    "deployJob": "passed in GitHub CI only; no local installation"
   },
-  "pendingUserAction": "Stadia still shows login; complete Free authentication/registration",
-  "targetApplication": "https://memory-map-jctspr.pages.dev/",
+  "pendingUserAction": null,
   "cloudflare": {
     "project": "memory-map-jctspr",
     "planObserved": "Free current plan",
@@ -148,6 +149,282 @@
     {
       "publicOriginAnonymousPostStatus": 401,
       "authenticationRequired": true
+    }
+  ],
+  "publicAcceptance": {
+    "url": "https://memory-map-jctspr.pages.dev/",
+    "commit": "6e83bee9ac4888c876178f61781896f7cb12b72c",
+    "ui": {
+      "status": "passed",
+      "phase": "delete-and-baseline",
+      "bChecked": true,
+      "photo": {
+        "bytes": 68,
+        "sha256": "5e3d382db4dd83d59aa5742793ad6b7903409e865c83bcbc54835049f043bc15"
+      },
+      "privateAccess": {
+        "foreign": 400,
+        "anon": 400,
+        "publicFile": 400
+      },
+      "baselineRestored": true,
+      "baseline": {
+        "visits": 0,
+        "people": 2,
+        "chargedBytes": 15728640,
+        "pending": 1
+      },
+      "baselineB": {
+        "visits": 0,
+        "people": 1,
+        "chargedBytes": 15728640,
+        "pending": 1
+      }
+    },
+    "surface": {
+      "status": "passed",
+      "url": "https://memory-map-jctspr.pages.dev/",
+      "checks": [
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "clientWidth": 1280,
+          "scrollWidth": 1280,
+          "manrope": true,
+          "bodyFont": "Manrope, system-ui, \"Segoe UI\", Arial, sans-serif",
+          "decodedTiles": 16
+        },
+        {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "manrope": true,
+          "bodyFont": "Manrope, system-ui, \"Segoe UI\", Arial, sans-serif",
+          "decodedTiles": 16
+        }
+      ],
+      "attributionLinks": [
+        {
+          "text": "Leaflet",
+          "href": "https://leafletjs.com/"
+        },
+        {
+          "text": "Stadia Maps",
+          "href": "https://stadiamaps.com/attribution/"
+        },
+        {
+          "text": "OpenMapTiles",
+          "href": "https://openmaptiles.org/"
+        },
+        {
+          "text": "OpenStreetMap",
+          "href": "https://www.openstreetmap.org/copyright"
+        }
+      ],
+      "resources": [
+        {
+          "type": "css",
+          "status": 200
+        },
+        {
+          "type": "js",
+          "status": 200
+        },
+        {
+          "type": "woff2",
+          "status": 200
+        },
+        {
+          "type": "woff2",
+          "status": 200
+        }
+      ],
+      "tiles": [
+        {
+          "status": 200,
+          "bytes": 27350,
+          "sha256": "0d7adf34f74b0fe60e59f3cbec4754047029ea3b6d5cc725e32df768467f9936"
+        },
+        {
+          "status": 200,
+          "bytes": 25649,
+          "sha256": "c0929bf994eee5146443e7e39e21631e918de68311454db9ffe55d510e9b6bac"
+        },
+        {
+          "status": 200,
+          "bytes": 22932,
+          "sha256": "de6790d974aaf3a78d3d7cc916738a01395378da8874a3802e006a37947606e9"
+        },
+        {
+          "status": 200,
+          "bytes": 24102,
+          "sha256": "38485930b2a666f5bac029cb13e9d3d36ddbd53a8111b82cb32a9ddc17734102"
+        },
+        {
+          "status": 200,
+          "bytes": 24884,
+          "sha256": "a6342ec8343dc74a002efc47b1604e195d45e2c02f9a3d94e1ba5c3e0e13309f"
+        },
+        {
+          "status": 200,
+          "bytes": 26392,
+          "sha256": "b1453ca73212079107da4b84a097a0711507ebbe4f5c1436ba747c3aa8acdebe"
+        },
+        {
+          "status": 200,
+          "bytes": 23690,
+          "sha256": "69a5f677215814070bf7b05b8e45cc669e22097f9629a14376e6c5c4b91b82f7"
+        },
+        {
+          "status": 200,
+          "bytes": 22971,
+          "sha256": "5d9cd4a3ac1d6603a7ce9c976f4b1507c8c0636209d678af48cf9fa9dd03d0a6"
+        },
+        {
+          "status": 200,
+          "bytes": 27165,
+          "sha256": "a18767e5a9ecd69698afe811f0a5de1b6f08c53a8fe041fe8fe0c0a63a8d0ad4"
+        },
+        {
+          "status": 200,
+          "bytes": 28720,
+          "sha256": "619d3ef966b5f6ca736d7a4b13f31b0a450b0e7d20656c1263644a39d4187f96"
+        },
+        {
+          "status": 200,
+          "bytes": 25881,
+          "sha256": "da2b82775d870d81febe6eb65c7283bbb5779d5582b4d9b974081bd365cdd158"
+        },
+        {
+          "status": 200,
+          "bytes": 22998,
+          "sha256": "d40c1f4a3fed025e24f57b96a579c25ffe3946b3925c3377a82ae14a20149b91"
+        },
+        {
+          "status": 200,
+          "bytes": 26780,
+          "sha256": "ca2dcd593bcaacf544b370beeccc659fb63293858e450ad5ac767e2480295042"
+        },
+        {
+          "status": 200,
+          "bytes": 25574,
+          "sha256": "22a0b057bfa01f2109b46aa55c2192f528806abec561e0ab127a8ffd5edc8724"
+        },
+        {
+          "status": 200,
+          "bytes": 25464,
+          "sha256": "3465046c4c9309521a88139ff85aab3411bea0a65bc7d8d08ccc0c68ab8b5581"
+        },
+        {
+          "status": 200,
+          "bytes": 17648,
+          "sha256": "101c729c75c18c12c5ba1da1e4c04032add587f7432f2d54bb37afdd0013f8e6"
+        }
+      ],
+      "screenshot": false,
+      "trace": false,
+      "mutations": "no save or person creation; read/login/form cancel/logout only",
+      "domainRegistration": "Exact memory-map-jctspr.pages.dev saved in existing default property; wildcard false; no API key; free trial until 2026-12-27 without payment method"
+    },
+    "privateFileProbes": [
+      {
+        "path": "/.env.local",
+        "status": 200,
+        "spaFallback": true,
+        "knownPrivateValues": false
+      },
+      {
+        "path": "/.git/config",
+        "status": 200,
+        "spaFallback": true,
+        "knownPrivateValues": false
+      },
+      {
+        "path": "/work/supabase-live/.env.json",
+        "status": 200,
+        "spaFallback": true,
+        "knownPrivateValues": false
+      },
+      {
+        "path": "/outputs/",
+        "status": 200,
+        "spaFallback": true,
+        "knownPrivateValues": false
+      },
+      {
+        "path": "/src/cloud-auth.js",
+        "status": 200,
+        "spaFallback": true,
+        "knownPrivateValues": false
+      },
+      {
+        "path": "/supabase/functions/memory-media/index.ts",
+        "status": 200,
+        "spaFallback": true,
+        "knownPrivateValues": false
+      }
+    ]
+  },
+  "jwtGateway": {
+    "invalidJwtStatus": 401,
+    "gatewayCode": "UNAUTHORIZED_INVALID_JWT_FORMAT",
+    "gatewayRejectionConfirmed": true,
+    "savedJwtGatewaySetting": true,
+    "uiSettingFormChangeCancelledWithoutSaving": true
+  },
+  "stadia": {
+    "hostname": "memory-map-jctspr.pages.dev",
+    "property": "existing default property created by signup",
+    "domainAuthenticationSaved": true,
+    "allowAllSubdomains": false,
+    "apiKeysCreated": 0,
+    "trialEnds": "2026-12-27",
+    "trialInvoiceTotalUsd": 0,
+    "paymentMethodAdded": false,
+    "paidUpgrade": false,
+    "paidRenewalEnabled": false,
+    "freeAfterTrial": "Official pricing states remaining on Free unless upgraded; noncommercial, 200000 credits/month"
+  },
+  "currentPublishedVersionSource": "https://memory-map-jctspr.pages.dev/release.json",
+  "workflow": "https://github.com/jctspr-tech/memory-map/actions/workflows/ci.yml",
+  "acceptanceBaselineCommit": "6e83bee9ac4888c876178f61781896f7cb12b72c",
+  "documentedSuccessfulWorkflow": "https://github.com/jctspr-tech/memory-map/actions/runs/49136368789",
+  "finalCandidateAndPreCommitHistoryScan": {
+    "candidateFiles": 101,
+    "publishedHistoryCommits": 7,
+    "historyUniqueBlobs": 140,
+    "knownPrivateMatches": 0,
+    "unpublishedMarkdownLinks": 0,
+    "authorAndCommitterNoreply": true,
+    "publishOnly": "refs/heads/main",
+    "scope": "Known credentials plus private-pattern/JWT/local-path checks; not a full application audit"
+  },
+  "corsAuthenticatedForeignPosts": [
+    {
+      "origin": "https://evil.example",
+      "method": "POST",
+      "validUserJwt": true,
+      "status": 403,
+      "allowOrigin": null
+    },
+    {
+      "origin": "https://memory-map-jctspr.pages.dev.evil.example",
+      "method": "POST",
+      "validUserJwt": true,
+      "status": 403,
+      "allowOrigin": null
+    },
+    {
+      "origin": "https://preview.memory-map-jctspr.pages.dev",
+      "method": "POST",
+      "validUserJwt": true,
+      "status": 403,
+      "allowOrigin": null
     }
   ]
 }

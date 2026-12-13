@@ -1,20 +1,20 @@
 # Личная карта воспоминаний
 
-Целевой HTTPS URL: [memory-map-jctspr.pages.dev](https://memory-map-jctspr.pages.dev/). Pages Free проект и CI secrets настроены, первый deploy готовится. **Публичная приемка еще не завершена**, Stadia/CORS/A-B будут проверены отдельно.
+[Открыть приложение](https://memory-map-jctspr.pages.dev/) · [публичный Git](https://github.com/jctspr-tech/memory-map) · [CI/CD](https://github.com/jctspr-tech/memory-map/actions/workflows/ci.yml) · [принятый запуск с deploy](https://github.com/jctspr-tech/memory-map/actions/runs/49136368789)
 
-Публичный [репозиторий](https://github.com/jctspr-tech/memory-map), [успешный CI](https://github.com/jctspr-tech/memory-map/actions/runs/49133499378), commit `c181510496860c6f70d045d04ce503c3af730804`. Тесты и release artifact проверены; **сайт по HTTPS пока не опубликован**. Cloudflare/Stadia требуют входа пользователя; deploy-конфигурация с согласованным Wrangler 4.173.1 подготовлена локально. Последующие старые описания подготовки относятся к своим этапам.
+React + Vite + Leaflet, Supabase Auth/PostgreSQL/private Storage. Вход только в заранее выданные тестовые email/password аккаунты, без регистрации. Записи, участники и медиа разделены сервером по владельцам. **Проверяющему:** учетные данные получить от автора отдельно приватно; паролей в README/исходниках нет. Для демонстрации использовать только искусственные данные.
 
-Публичный выпуск и CI/CD прямо поручены, подготовка идет. Cloudflare Pages Free + GitHub Actions выбраны, регистрация Stadia Free разрешена; выпуск выполняется, app/успешный CI URL еще не получены. [Текущие результаты и оставшиеся шаги](docs/public-release-checks-2026-12-13.md).
+[Текущий commit и hashes](https://memory-map-jctspr.pages.dev/release.json) связывают сайт с GitHub Actions artifact. Тесты → production build → проверка config/hash → browser checks готового bundle → загрузка того же artifact → повторная HTTP-проверка файлов. Deploy ничего не пересобирает. Недоверенные PR запускают только детерминированные проверки, без deploy/live secrets.
 
-React + Vite + Leaflet, Supabase Auth/PostgreSQL/private Storage. Локальное приложение подключено к выделенному бесплатному тестовому Supabase. Вход только в заранее выданные подтвержденные аккаунты, без регистрации. Записи/участники/фото/видео разделены сервером по владельцам.
+Площадки: Cloudflare Pages Free и стандартные GitHub-hosted runner публичного репозитория; существующий Supabase Free. Stadia: бесплатный trial до 27 декабря, затем Free по [условиям](https://stadiamaps.com/pricing/), только некоммерческое использование и 200 000 credits/месяц. Точный домен настроен без API-ключа/wildcard. Платежное средство/платное продление/overage не подключались. Cloudflare CI token истекает 13 марта 2027; для последующих публикаций его потребуется безопасно заменить до истечения срока.
 
-Состояние и границы: [STATUS.md](STATUS.md), [PRD.md](PRD.md), [AGENTS.md](AGENTS.md). Дизайн: [DESIGN.md](DESIGN.md), архитектура: [ARCHITECTURE.md](ARCHITECTURE.md). [Приемка UI 13 декабря](docs/ui-supabase-checks-2026-12-13.md) и [backend QA 12–13 декабря](docs/supabase-checks-2026-12-12.md). Публичный [Git-репозиторий](https://github.com/jctspr-tech/memory-map) создан. HTTPS-выпуск и проверка CI выполняются; готовность публичной версии пока не заявляется.
+Приняты 45 Node, SQL-static, 6 mocked production-browser (включают 2 smoke), настоящий HTTPS A/B/фото/reload/изоляция/delete/cleanup, карта/атрибуция и широкий/узкий экран. Полный и runtime npm audit: 0. Моки/SQL-static не подменяют реальные RLS/Storage; audit 0 не является полным аудитом приложения. [Отчет и границы](docs/public-release-checks-2026-12-13.md), [результаты](docs/public-release-results-2026-12-13.json), [материалы сдачи](docs/submission-idz2-2026-12-13.md).
 
-13 декабря после минимального обновления shadcn до 4.24.1 и его уязвимой вложенной цепочки: **полный npm audit 0, runtime audit 0**, 42/42 Node, SQL-static, **6/6 mocked + 2/2 smoke + 1/1 настоящий A/B live на production preview**. Прямые зависимости и ручные shadcn/ui-компоненты сохранены, CLI не запускался. [Версии, команды, результаты и ограничения](docs/security-production-checks-2026-12-13.md). Это локальная приемка production build; публичный выпуск остается отдельным этапом. Audit не заменяет проверку безопасности приложения.
+Состояние: [STATUS.md](STATUS.md), требования: [PRD.md](PRD.md), правила: [AGENTS.md](AGENTS.md), дизайн: [DESIGN.md](DESIGN.md), архитектура: [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Локальный запуск
 
-Нужен совместимый Node.js 22.12+ (либо 20.19+). Зависимости текущего проекта уже установлены. UI использует native fetch без пакетов Supabase; для браузерных автотестов добавлен devDependency Playwright. Для отдельной копии проекта зависимости восстанавливаются `npm ci`.
+CI использует Node.js 24.21.0; локально нужен совместимый с Vite 8 Node.js (22.12+ либо 20.19+). Зависимости текущего проекта уже установлены. UI использует native fetch без пакетов Supabase; для браузерных автотестов добавлен devDependency Playwright. Для отдельной копии проекта зависимости восстанавливаются `npm ci`.
 
 Скопируйте `.env.example` в `.env.local` и задайте URL проекта и **только публичный anon/publishable ключ**. Пароли пользователей и service-role/secret ключи в Vite env/исходники не вводить. `.env.local` исключен из Git; в текущей рабочей копии публичная конфигурация уже настроена. Тестовые пароли в приложение не встроены и в этом README не публикуются.
 
@@ -39,7 +39,7 @@ npm audit --omit=dev
 
 Полный audit проверять первым, devDependencies из оценки безопасности не исключать. На текущем этапе lock также успешно восстановлен через `npm ci --ignore-scripts` и все проверки пройдены на этой установке; lifecycle-скрипты для данных проверок не понадобились.
 
-На этапе интеграции: 20 клиентских тестов + 22 серверных теста с подмененными API. SQL-static проверяет структуру. Эти проверки не заменяют реальный браузер, RLS/Auth/Storage или будущий CI. Live-аудит `tests/live-ui-audit.mjs` запускается отдельно только для явно разрешенной синтетической QA-сессии с закрытым work-окружением, не для произвольных пользовательских данных.
+Текущий `npm test`: 45 проверок, включая 20 клиентских, 22 прежних серверных, два CORS и один release gate. Это подмененные API/локальные guards. SQL-static проверяет только структуру; реальные публичные сценарии зафиксированы отдельно. Live-аудит `tests/live-ui-audit.mjs` запускается отдельно только для явно разрешенной синтетической QA-сессии с закрытым work-окружением, не для произвольных пользовательских данных.
 
 ## Браузерные автотесты
 
@@ -85,12 +85,12 @@ E2E_PREBUILT=1 E2E_PORT=8767 npm run test:e2e
 npm run release:check
 ```
 
-Последняя команда повторно проверяет публичную конфигурацию и все SHA-256 из `dist/release.json`. Fake config не допускается проверкой выпуска. Моки backend остаются моками даже при настоящей публичной конфигурации bundle. CI определен в `.github/workflows/ci.yml`; до публикации репозитория и успешного run это подготовленная конфигурация.
+Последняя команда повторно проверяет публичную конфигурацию и все SHA-256 из `dist/release.json`. Fake config не допускается проверкой выпуска. Моки backend остаются моками даже при настоящей публичной конфигурации bundle. CI/CD определен в `.github/workflows/ci.yml`; успешные runs и их commit доступны по ссылкам выше.
 
 Публичная A/B-приемка использует точный HTTPS-origin и существующие аккаунты из доверенного env:
 
 ```sh
-E2E_BASE_URL=https://YOUR_PUBLIC_HOST/ npm run test:e2e:live
+E2E_BASE_URL=https://memory-map-jctspr.pages.dev/ npm run test:e2e:live
 ```
 
 В этом режиме обязательны оба A/B аккаунта, локальный сервер/сборка не запускаются. Проверяются также прямой запрос B к собственному тестовому A-фото, anon и public-file URL. Тайлы/атрибуция/точность CORS и ручной OS-picker принимаются отдельно; успешный UI-тест не заменяет эти проверки.
@@ -130,7 +130,7 @@ E2E_BASE_URL=https://YOUR_PUBLIC_HOST/ npm run test:e2e:live
 
 ## Карта, оформление и материалы
 
-Сохранены shadcn/ui, локальный Manrope, космическая палитра и Stadia Alidade Smooth Dark. Тайлы загружаются напрямую, видимая атрибуция Leaflet/Stadia/OpenMapTiles/OpenStreetMap сохранена. Для карты и облачного дневника нужен интернет; доступность тайлов на будущем публичном домене пока не проверена. Источник/ключи/регистрация домена не менялись. [Локальная авторизация Stadia](https://docs.stadiamaps.com/authentication/#local-development), [условия](https://stadiamaps.com/terms-of-service/).
+Сохранены shadcn/ui, локальный Manrope, космическая палитра и Stadia Alidade Smooth Dark. Тайлы загружаются напрямую, видимая атрибуция Leaflet/Stadia/OpenMapTiles/OpenStreetMap сохранена. Для карты и облачного дневника нужен интернет. На публичном домене проверены настоящие географические тайлы и атрибуция; точная domain authentication Stadia сохранена, API-ключа в клиенте нет. Источник карты не менялся. [Локальная авторизация Stadia](https://docs.stadiamaps.com/authentication/#local-development), [условия](https://stadiamaps.com/terms-of-service/).
 
 Лицензии: [shadcn/ui](src/components/ui/LICENSE), [источники компонентов](src/components/ui/SHADCN-SOURCE.md), [Manrope OFL](assets/fonts/manrope/OFL.txt), [источники шрифта](assets/fonts/manrope/SOURCE.md), [референсы](assets/references/README.md).
 
