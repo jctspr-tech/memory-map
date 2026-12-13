@@ -1,8 +1,8 @@
 {
   "date": "2026-12-13",
-  "status": "cloudflare_free_configured_deployment_pending",
+  "status": "first_https_deploy_hash_verified_ci_canonical_url_fix_pending",
   "publicRepository": "https://github.com/jctspr-tech/memory-map",
-  "publicApplication": null,
+  "publicApplication": "https://memory-map-jctspr.pages.dev/",
   "successfulWorkflow": "https://github.com/jctspr-tech/memory-map/actions/runs/49133499378",
   "deployment": null,
   "candidateFilesScanned": 99,
@@ -99,5 +99,55 @@
     "credentialsLocation": "GitHub Actions secrets only",
     "tokenValueLogged": false,
     "tokenFileCreated": false
-  }
+  },
+  "firstDeploymentCommit": "9a2a94ed43f26f341f791a33911cfa5aa283d129",
+  "firstDeploymentWorkflow": {
+    "url": "https://github.com/jctspr-tech/memory-map/actions/runs/49135796471",
+    "conclusion": "failure",
+    "failedStep": "Verify deployed commit, manifest and every public file",
+    "cause": "Pages 308 index.html to canonical root; validator fixed to hash root HTML"
+  },
+  "publicFilesVerified": 5,
+  "cors": [
+    {
+      "origin": "http://127.0.0.1:8766",
+      "status": 204,
+      "allowOrigin": "http://127.0.0.1:8766",
+      "vary": "Accept-Encoding, Origin"
+    },
+    {
+      "origin": "https://memory-map-jctspr.pages.dev",
+      "status": 204,
+      "allowOrigin": "https://memory-map-jctspr.pages.dev",
+      "vary": "Accept-Encoding, Origin"
+    },
+    {
+      "origin": "https://evil.example",
+      "status": 403,
+      "allowOrigin": null,
+      "vary": "Accept-Encoding, Origin"
+    },
+    {
+      "origin": "https://memory-map-jctspr.pages.dev.evil.example",
+      "status": 403,
+      "allowOrigin": null,
+      "vary": "Accept-Encoding, Origin"
+    },
+    {
+      "origin": "https://preview.memory-map-jctspr.pages.dev",
+      "status": 403,
+      "allowOrigin": null,
+      "vary": "Accept-Encoding, Origin"
+    },
+    {
+      "origin": "null",
+      "status": 403,
+      "allowOrigin": null,
+      "vary": "Accept-Encoding, Origin"
+    },
+    {
+      "publicOriginAnonymousPostStatus": 401,
+      "authenticationRequired": true
+    }
+  ]
 }

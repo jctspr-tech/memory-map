@@ -1,5 +1,14 @@
 # Передача работы: ИДЗ2 «Публикация и тесты»
 
+## HTTPS опубликован, приемка продолжается, 13 декабря
+
+Первый deploy загрузил проверенный artifact на https://memory-map-jctspr.pages.dev/ (commit `9a2a94ed43f26f341f791a33911cfa5aa283d129`). [CI 49135796471](https://github.com/jctspr-tech/memory-map/actions/runs/49135796471) завершился failure только на HTTP-проверке: Pages штатно делает 308 /index.html → /. Manifest/JS/CSS/оба шрифта совпали. Проверка исправлена на канонический / с сохранением точного SHA-256 и запрета иных redirects; ее реальный повтор подтвердил все пять публичных файлов. Готовность CI с deploy еще не заявляется до нового success run.
+
+Существующий Supabase обновлен только по CORS. Обе одноименные protocol.mjs в hosted пакете содержат тот же проверенный код; до изменения обе совпадали с прежним протоколом, кроме новой allowlist. Первое обновление затронуло не импортируемую копию, фактические пробы выявили 403 и это исправлено до live QA. Новый MMP_ALLOWED_ORIGINS содержит ровно http://127.0.0.1:8766 и https://memory-map-jctspr.pages.dev. Реальные OPTIONS: 204/точный ACAO для обоих, 403/без ACAO для foreign/lookalike/preview/null. POST с public anon JWT получает 401 при правильном ACAO: пользовательская Auth по-прежнему обязательна. SQL/RLS/JWT gateway не менялись; новой мутации дневника/unknown еще не было.
+
+Stadia остается на login: реальная доменная авторизация/тайлы и публичный A/B-сценарий еще не приняты. Нельзя считать доступную страницу и совпавшие hashes полной публичной приемкой. Следующий CI должен завершить tests → release-artifact → deploy → проверку всех файлов, затем публичный A/B и карта.
+
+
 ## Cloudflare настроен, первый HTTPS deploy выполняется, 13 декабря
 
 В текущем Cloudflare-аккаунте подтвержден план Free, до создания проектов не было. После временного unknown error создан ровно один Pages Direct Upload `memory-map-jctspr`, production branch main, source/Git connection отсутствует. Целевой URL https://memory-map-jctspr.pages.dev/ еще не принят как работающий сайт. Платежное средство/платный upgrade/домены не подключались.

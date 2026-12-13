@@ -23,7 +23,9 @@ try {
   assert.deepEqual(actual, expected, 'Public manifest does not match the tested artifact');
   for (const file of expected.files) {
     assert(!file.path.startsWith('/') && !file.path.includes('..'));
-    const response = await fetch(new URL(file.path, base), { cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(15000) });
+    // Pages canonicalizes /index.html to /. Verify identical document bytes at
+    // the canonical URL while still refusing unexpected redirects for assets.
+    const response = await fetch(new URL(file.path === 'index.html' ? '' : file.path, base), { cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(15000) });
     assert(response.ok);
     const bytes = Buffer.from(await response.arrayBuffer());
     assert.equal(bytes.length, file.bytes);
