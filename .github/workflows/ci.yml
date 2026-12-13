@@ -1,0 +1,80 @@
+name: Tests and production browser checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CI: 'true'
+      E2E_PORT: '8767'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.21.0'
+          package-manager-cache: false
+      - name: Reproduce dependencies without lifecycle scripts
+        run: npm ci --ignore-scripts
+      - name: Audit all dependencies
+        run: npm audit
+      - name: Audit runtime dependencies
+        run: npm audit --omit=dev
+      - name: Node unit tests and gateway mocks
+        run: npm test
+      - name: SQL structure checks (not live RLS)
+        run: npm run test:sql
+      - name: Install pinned Chromium headless shell
+        run: npm run test:e2e:install -- --with-deps
+      - name: Six production browser checks with mocked APIs (includes two smoke)
+        run: npm run test:e2e
+      - name: Whitespace check
+        run: git diff --check
+
+  release-artifact:
+    # PRs (including forks) never enter the release path or receive secrets.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'jctspr-tech/memory-map'
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CI: 'true'
+      E2E_PORT: '8767'
+      E2E_PREBUILT: '1'
+      VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+      VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+      RELEASE_SHA: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.21.0'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - name: Build once with real public configuration
+        run: npm run build
+      - name: Validate release files and write commit/hash manifest
+        run: npm run release:check -- --write
+      - run: npm run test:e2e:install -- --with-deps
+      - name: Browser checks against this prebuilt artifact (APIs mocked)
+        run: npm run test:e2e
+      - name: Prove browser checks did not change artifact
+        run: npm run release:check
+      - name: Preserve the verified release only
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: release-dist-${{ github.sha }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 1

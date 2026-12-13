@@ -1,0 +1,268 @@
+{
+  "date": "2026-12-13",
+  "scope": "Dependency security and local production acceptance; no publication",
+  "environment": {
+    "node": "24.21.0",
+    "npm": "11.19.0",
+    "playwright": "1.66.0",
+    "browser": "Chromium Headless Shell 160.0.8195.19 / r1259 / macOS ARM64"
+  },
+  "dependencies": {
+    "directUpdates": [
+      "shadcn 4.23.0 -> 4.24.1"
+    ],
+    "lockUpdates": [
+      {
+        "package": "@shadcn/registry",
+        "before": "0.2.1",
+        "after": "0.3.1"
+      },
+      {
+        "package": "@ts-morph/common",
+        "before": "0.27.0",
+        "after": "0.29.1"
+      },
+      {
+        "package": "cross-spawn",
+        "before": "7.0.6",
+        "after": "7.1.2"
+      },
+      {
+        "package": "minimatch",
+        "before": "10.2.6",
+        "after": "11.0.13"
+      },
+      {
+        "package": "shadcn",
+        "before": "4.23.0",
+        "after": "4.24.1"
+      },
+      {
+        "package": "ts-morph",
+        "before": "26.0.0",
+        "after": "28.0.0"
+      },
+      {
+        "package": "@isaacs/nonrecursive-glob-match",
+        "before": null,
+        "after": "1.1.0"
+      }
+    ],
+    "otherVersionsPreserved": true,
+    "removedDirectDependencies": [],
+    "overridesAdded": false,
+    "cliRun": false,
+    "reproducibleInstall": "npm ci --ignore-scripts: passed"
+  },
+  "audit": {
+    "before": {
+      "info": 0,
+      "low": 0,
+      "moderate": 4,
+      "high": 0,
+      "critical": 1,
+      "total": 5
+    },
+    "full": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "runtime": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    }
+  },
+  "tests": {
+    "node": {
+      "passed": 42,
+      "total": 42,
+      "clientMocked": 20,
+      "serverMocked": 22
+    },
+    "sqlStatic": {
+      "status": "passed",
+      "functions": 20,
+      "rlsTables": 7,
+      "serviceRpcs": 5,
+      "structureOnly": true
+    },
+    "mockedProduction": {
+      "passed": 6,
+      "total": 6,
+      "seconds": 7.6,
+      "publicConfig": "fake",
+      "supabaseMocked": true,
+      "tilesMocked": true
+    },
+    "smokeProduction": {
+      "passed": 2,
+      "total": 2,
+      "seconds": 3.1,
+      "subsetOfMocked": true
+    },
+    "liveProduction": {
+      "passed": 1,
+      "total": 1,
+      "marker": "E2E-d428e8e2-3b87-43ca-82a6-2438a498250d",
+      "status": "passed",
+      "bChecked": true,
+      "photo": {
+        "bytes": 68,
+        "sha256": "5e3d382db4dd83d59aa5742793ad6b7903409e865c83bcbc54835049f043bc15"
+      },
+      "baselineRestored": true,
+      "baseline": {
+        "visits": 0,
+        "people": 2,
+        "chargedBytes": 15728640,
+        "pending": 1
+      },
+      "baselineB": {
+        "visits": 0,
+        "people": 1,
+        "chargedBytes": 15728640,
+        "pending": 1
+      },
+      "publicConfig": "real existing dedicated test project",
+      "supabaseMocked": false,
+      "tilesMocked": false
+    },
+    "retries": 0,
+    "failures": 0
+  },
+  "server": {
+    "origin": "http://127.0.0.1:8766",
+    "browserRuns": "own production build+preview for each run, no E2E_REUSE_SERVER",
+    "oldDevOwnershipVerified": true,
+    "devTemporarilyStopped": true,
+    "devRestored": true
+  },
+  "postRunOwnerRpcAudit": {
+    "A": {
+      "visits": 0,
+      "places": 0,
+      "people": 2,
+      "chargedBytes": 15728640,
+      "pending": [
+        {
+          "idHash": "27a764fbb69970a4",
+          "state": "cancelled_pending",
+          "files": [
+            {
+              "upload_state": "in_flight",
+              "state": "cleanup",
+              "charged_bytes": 15728640
+            }
+          ]
+        }
+      ],
+      "previousE2eUnknownUnchanged": true
+    },
+    "B": {
+      "visits": 0,
+      "places": 0,
+      "people": 1,
+      "chargedBytes": 15728640,
+      "pending": [
+        {
+          "idHash": "9b3c9dcc6fb815a2",
+          "state": "cancelled_pending",
+          "files": [
+            {
+              "upload_state": "in_flight",
+              "state": "cleanup",
+              "charged_bytes": 15728640
+            }
+          ]
+        }
+      ],
+      "previousE2eUnknownUnchanged": true
+    }
+  },
+  "independentFullDiaryRecoveryEqualityBeforeAfter": true,
+  "build": {
+    "status": "passed",
+    "vite": "8.3.7",
+    "modules": 2203,
+    "milliseconds": 570,
+    "envOnlyPublicConfig": true,
+    "envMatchesExistingBackend": true,
+    "bundleContainsRealPublicConfig": true,
+    "bundleContainsMockConfig": false,
+    "assets": {
+      "dist/assets/Manrope-Cyrillic-VF-q0eU228t.woff2": "93bef303b8220d2f59dbe8db119891c9f38d94f48a26d373c28256fb2b50cba7",
+      "dist/assets/Manrope-Latin-VF-BmzK5LJ9.woff2": "8bd97e6bbbc1f602a8f791530eed1064c9a357d5731bbc76e3fc587fb068728f",
+      "dist/assets/index-BVeXV5H8.css": "e9be3fc240311a14f406691cf45a805cbe74e0d5789c7b283282159c4c8c1fac",
+      "dist/assets/index-D39-ycyW.js": "3ba8665c32ce8884a78d3df424cc26e5812620d72e781f9a2f24ffadb7e10a78",
+      "dist/index.html": "5a8edc65ca00fd78e5c7632f99640decb60095c69d41c19cbd1d799c67b6ab27"
+    },
+    "mockedAssets": {
+      "dist/index.html": "9ddd3cdb4f6f3a70f418cefc00b17f9fe0563fe45a84a16afaa5a913eef0596c",
+      "dist/assets/index-B8lUT_pB.js": "2ed2d6f670e8970729d86f6ebff5061e7460d07cf4abe25ed40aa409258fd5d5",
+      "dist/assets/index-BVeXV5H8.css": "e9be3fc240311a14f406691cf45a805cbe74e0d5789c7b283282159c4c8c1fac",
+      "dist/assets/Manrope-Latin-VF-BmzK5LJ9.woff2": "8bd97e6bbbc1f602a8f791530eed1064c9a357d5731bbc76e3fc587fb068728f",
+      "dist/assets/Manrope-Cyrillic-VF-q0eU228t.woff2": "93bef303b8220d2f59dbe8db119891c9f38d94f48a26d373c28256fb2b50cba7"
+    }
+  },
+  "preservation": {
+    "originalFilesHashed": 155,
+    "modifiedOriginalFiles": [
+      "package.json",
+      "package-lock.json",
+      "AGENTS.md",
+      "PRD.md",
+      "STATUS.md",
+      "README.md"
+    ],
+    "unexpectedModifiedFiles": [],
+    "indexedDbOpened": false,
+    "oldLocalDataMigrated": false
+  },
+  "secretScan": {
+    "candidates": {
+      "files": 93,
+      "filesMatchingKnownCredentials": 0
+    },
+    "dist": {
+      "files": 5,
+      "filesMatchingKnownCredentials": 0
+    },
+    "localEvidence": {
+      "files": 17,
+      "filesMatchingKnownCredentials": 0
+    },
+    "history": {
+      "commits": 1,
+      "files": 58,
+      "filesMatchingKnownCredentials": 0
+    },
+    "scope": "Exact known passwords, test emails and privileged credentials in trusted local configuration/state; not an exhaustive secret or application audit."
+  },
+  "git": {
+    "head": "688f9a2c93a766300d0560f31657014f3a95b78b",
+    "commitMade": false,
+    "remoteAdded": false,
+    "pushed": false,
+    "published": false
+  },
+  "limitations": [
+    "Local production preview only, no public HTTPS or CI/CD",
+    "No OS file-picker acceptance",
+    "No new full RLS/Storage attack, 50 MB stress, or admin physical Storage walk",
+    "Unknown writers and indefinite reservations remain; strict physical quota not guaranteed",
+    "Known-credential scan and npm audit are not a full application security audit"
+  ],
+  "verification": {
+    "diffCheck": "passed",
+    "ignoredPrivatePaths": "passed",
+    "restoredDevHttp": 200
+  }
+}

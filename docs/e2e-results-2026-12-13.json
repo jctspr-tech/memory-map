@@ -1,0 +1,111 @@
+{
+  "date": "2026-12-13",
+  "runner": "@playwright/test 1.66.0",
+  "browser": "Chromium Headless Shell 160.0.8195.19 / revision 1259 / macOS ARM64",
+  "origin": "http://127.0.0.1:8766",
+  "serverMode": "existing Vite dev, explicit E2E_REUSE_SERVER=1; not a production-browser run",
+  "mocked": {
+    "passed": 6,
+    "total": 6,
+    "seconds": 17.6,
+    "realSupabase": false,
+    "tilesMocked": true
+  },
+  "smoke": {
+    "passed": 2,
+    "total": 2,
+    "seconds": 2.9,
+    "subsetOfMocked": true
+  },
+  "live": {
+    "marker": "E2E-befbd1a5-a8ef-46ce-8e28-fbe8f692ce11",
+    "status": "passed",
+    "bChecked": true,
+    "photo": {
+      "bytes": 68,
+      "sha256": "5e3d382db4dd83d59aa5742793ad6b7903409e865c83bcbc54835049f043bc15"
+    },
+    "baselineRestored": true,
+    "baseline": {
+      "visits": 0,
+      "people": 2,
+      "chargedBytes": 15728640,
+      "pending": 1
+    },
+    "baselineB": {
+      "visits": 0,
+      "people": 1,
+      "chargedBytes": 15728640,
+      "pending": 1
+    }
+  },
+  "unit": {
+    "passed": 42,
+    "clientMocked": 20,
+    "serverMocked": 22
+  },
+  "sqlStatic": {
+    "status": "passed",
+    "functions": 20,
+    "rlsTables": 7,
+    "serviceRpcs": 5,
+    "structureOnly": true
+  },
+  "build": "passed separately",
+  "portGuard": "default e2e refused occupied 8766; existing server left running",
+  "cleanupEvidence": "Confirmed UI delete and owner RPC baseline equality. No independent admin Storage walk. Existing unknown operations/reserves unchanged.",
+  "limits": [
+    "No OS file-picker acceptance",
+    "No new production-browser run, public domain, CI/CD or HTTPS acceptance",
+    "No new direct RLS/Storage attack or 50 MB stress suite",
+    "Unknown writers may retain reservations indefinitely"
+  ],
+  "npmAudit": {
+    "moderate": 4,
+    "critical": 1,
+    "allAffectedInstalledVersionsUnchangedFromHead": true,
+    "unrelatedDependencyUpgradesPerformed": false
+  },
+  "postRunAudit": {
+    "A": {
+      "visits": 0,
+      "places": 0,
+      "people": 2,
+      "chargedBytes": 15728640,
+      "pending": [
+        {
+          "idHash": "27a764fbb69970a4",
+          "state": "cancelled_pending",
+          "files": [
+            {
+              "upload_state": "in_flight",
+              "state": "cleanup",
+              "charged_bytes": 15728640
+            }
+          ]
+        }
+      ],
+      "previousUiUnknownUnchanged": true
+    },
+    "B": {
+      "visits": 0,
+      "places": 0,
+      "people": 1,
+      "chargedBytes": 15728640,
+      "pending": [
+        {
+          "idHash": "9b3c9dcc6fb815a2",
+          "state": "cancelled_pending",
+          "files": [
+            {
+              "upload_state": "in_flight",
+              "state": "cleanup",
+              "charged_bytes": 15728640
+            }
+          ]
+        }
+      ],
+      "previousUiUnknownUnchanged": true
+    }
+  }
+}
