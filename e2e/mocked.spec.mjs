@@ -87,3 +87,33 @@ test('mocked: network error retains input; lost finalize recovers one saved visi
   expect(backend.stats.creates).toBe(1); expect(backend.stats.uploads).toBe(1);
   expect(backend.stats.finalizes).toBe(1); expect(backend.ops.size).toBe(1);
 });
+
+// The real UI must acknowledge a successful check even when no quota was freed.
+test('mocked: cleanup check shows progress, retained reserve, completion and retry after failure', async ({ page }) => {
+  await mockBackend(page);
+  await login(page);
+  let requested;
+  const waiting = new Promise(resolve => { requested = resolve; });
+  let held;
+  await page.route('**/functions/v1/memory-media/recover', route => { held = route; requested(); });
+  await page.getByRole('button', { name: 'Проверить очистку', exact: true }).click();
+  await waiting;
+  await expect(page.getByRole('button', { name: 'Проверяем…', exact: true })).toBeDisabled();
+  await held.fulfill({ status: 202, contentType: 'application/json', body: JSON.stringify({
+    operations: [{ id: 'existing-unknown', state: 'cancelled_pending' }],
+    charged_bytes: 15728640, quota_bytes: 300000000, cleanup_pending: true,
+  }) });
+  await expect(page.getByText('Проверка завершена. Очистка пока не завершена: резерв удерживается, новые записи доступны в остатке квоты.', { exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Проверить очистку', exact: true })).toBeEnabled();
+  await page.unroute('**/functions/v1/memory-media/recover');
+  await page.route('**/functions/v1/memory-media/recover', route => route.fulfill({
+    contentType: 'application/json', body: JSON.stringify({ operations: [], charged_bytes: 0, quota_bytes: 300000000, cleanup_pending: false }),
+  }));
+  await page.getByRole('button', { name: 'Проверить очистку', exact: true }).click();
+  await expect(page.getByText('Проверка завершена. Незавершенной очистки нет.', { exact: true })).toBeVisible();
+  await page.unroute('**/functions/v1/memory-media/recover');
+  await page.route('**/functions/v1/memory-media/recover', route => route.abort('failed'));
+  await page.getByRole('button', { name: 'Проверить очистку', exact: true }).click();
+  await expect(page.getByText(/Нет ответа сервера\. Проверьте соединение/)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Проверить очистку', exact: true })).toBeEnabled();
+});
