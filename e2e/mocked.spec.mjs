@@ -103,7 +103,7 @@ test('mocked: cleanup check shows progress, retained reserve, completion and ret
     operations: [{ id: 'existing-unknown', state: 'cancelled_pending' }],
     charged_bytes: 15728640, quota_bytes: 300000000, cleanup_pending: true,
   }) });
-  await expect(page.getByText('Проверка завершена. Очистка пока не завершена: резерв удерживается, новые записи доступны в остатке квоты.', { exact: true })).toBeVisible();
+  await expect(page.getByText('Проверка завершена. Резерв пока удерживается.', { exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Проверить очистку', exact: true })).toBeEnabled();
   await page.unroute('**/functions/v1/memory-media/recover');
   await page.route('**/functions/v1/memory-media/recover', route => route.fulfill({
