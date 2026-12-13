@@ -1,0 +1,1349 @@
+[
+  {
+    "at": "2026-12-12T12:06:36.208Z",
+    "name": "auth_settings",
+    "disable_signup": true,
+    "email": true,
+    "anonymous": false
+  },
+  {
+    "at": "2026-12-12T12:06:37.751Z",
+    "name": "email_password_login_A",
+    "status": 200,
+    "confirmed": true
+  },
+  {
+    "at": "2026-12-12T12:06:39.209Z",
+    "name": "email_password_login_B",
+    "status": 200,
+    "confirmed": true
+  },
+  {
+    "at": "2026-12-12T12:06:39.537Z",
+    "name": "two_confirmed_test_accounts",
+    "count": 2,
+    "A": "e1c1641c-a41e-48d9-86df-c5ce9a124214",
+    "B": "acd10fee-379c-40a1-b532-40475bb2f66a"
+  },
+  {
+    "at": "2026-12-12T12:06:40.165Z",
+    "name": "private_bucket_limits",
+    "photos": 15728640,
+    "videos": 50000000,
+    "count": 2
+  },
+  {
+    "at": "2026-12-12T12:06:40.353Z",
+    "name": "edge_missing_jwt",
+    "status": 401
+  },
+  {
+    "at": "2026-12-12T12:07:31.668Z",
+    "name": "email_password_login_A",
+    "status": 200,
+    "confirmed": true
+  },
+  {
+    "at": "2026-12-12T12:07:32.265Z",
+    "name": "email_password_login_B",
+    "status": 200,
+    "confirmed": true
+  },
+  {
+    "at": "2026-12-12T12:07:32.990Z",
+    "name": "diary_probe_A",
+    "status": 400,
+    "code": "P0001",
+    "message": "MMP_ACCOUNT_NOT_ALLOWED"
+  },
+  {
+    "at": "2026-12-12T12:07:33.240Z",
+    "name": "diary_probe_B",
+    "status": 400,
+    "code": "P0001",
+    "message": "MMP_ACCOUNT_NOT_ALLOWED"
+  },
+  {
+    "at": "2026-12-12T12:07:33.496Z",
+    "name": "diary_probe_anon",
+    "status": 401,
+    "code": "42501"
+  },
+  {
+    "at": "2026-12-12T12:07:34.245Z",
+    "name": "edge_probe_A",
+    "status": 400,
+    "code": "MMP_INVALID_REQUEST"
+  },
+  {
+    "at": "2026-12-12T12:11:16.358Z",
+    "name": "email_password_login_A",
+    "status": 200,
+    "confirmed": true
+  },
+  {
+    "at": "2026-12-12T12:11:16.886Z",
+    "name": "email_password_login_B",
+    "status": 200,
+    "confirmed": true
+  },
+  {
+    "at": "2026-12-12T12:11:17.390Z",
+    "name": "diary_probe_A",
+    "status": 200,
+    "visits": 0
+  },
+  {
+    "at": "2026-12-12T12:11:17.817Z",
+    "name": "diary_probe_B",
+    "status": 200,
+    "visits": 0
+  },
+  {
+    "at": "2026-12-12T12:11:18.072Z",
+    "name": "diary_probe_anon",
+    "status": 401,
+    "code": "42501"
+  },
+  {
+    "at": "2026-12-12T12:11:19.299Z",
+    "name": "edge_probe_A",
+    "status": 200,
+    "cleanup_pending": false
+  },
+  {
+    "at": "2026-12-12T12:12:36.267Z",
+    "name": "email_password_login_A",
+    "status": 200,
+    "confirmed": true
+  },
+  {
+    "at": "2026-12-12T12:12:36.604Z",
+    "name": "email_password_login_B",
+    "status": 200,
+    "confirmed": true
+  },
+  {
+    "at": "2026-12-12T12:12:37.863Z",
+    "name": "anon_mmp_read_diary",
+    "status": 401,
+    "code": "42501",
+    "rls": true
+  },
+  {
+    "at": "2026-12-12T12:12:38.131Z",
+    "name": "anon_mmp_create_person",
+    "status": 401,
+    "code": "42501",
+    "rls": true
+  },
+  {
+    "at": "2026-12-12T12:12:38.368Z",
+    "name": "anon_mmp_begin",
+    "status": 401,
+    "code": "42501",
+    "rls": true
+  },
+  {
+    "at": "2026-12-12T12:12:38.796Z",
+    "name": "anon_mmp_recover",
+    "status": 401,
+    "code": "42501",
+    "rls": true
+  },
+  {
+    "at": "2026-12-12T12:12:39.041Z",
+    "name": "anon_mmp_seal",
+    "status": 401,
+    "code": "42501",
+    "rls": true
+  },
+  {
+    "at": "2026-12-12T12:12:39.284Z",
+    "name": "anon_mmp_finalize",
+    "status": 401,
+    "code": "42501",
+    "rls": true
+  },
+  {
+    "at": "2026-12-12T12:12:39.542Z",
+    "name": "anon_mmp_cancel",
+    "status": 401,
+    "code": "42501",
+    "rls": true
+  },
+  {
+    "at": "2026-12-12T12:12:40.499Z",
+    "name": "person_id_reuse",
+    "status": 400,
+    "code": "P0001",
+    "mmp": "MMP_ID_REUSED",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:12:40.737Z",
+    "name": "russian_case_duplicate",
+    "status": 409,
+    "code": "23505",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:12:40.989Z",
+    "name": "people_owner_scope_case_and_repeat",
+    "passed": true
+  },
+  {
+    "at": "2026-12-12T12:12:41.991Z",
+    "name": "operation_id_reused_changed_payload",
+    "status": 400,
+    "code": "P0001",
+    "mmp": "MMP_ID_REUSED",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:14:51.521Z",
+    "name": "email_password_login_A",
+    "status": 200,
+    "confirmed": true
+  },
+  {
+    "at": "2026-12-12T12:14:52.041Z",
+    "name": "email_password_login_B",
+    "status": 200,
+    "confirmed": true
+  },
+  {
+    "at": "2026-12-12T12:14:53.210Z",
+    "name": "anon_mmp_read_diary",
+    "status": 401,
+    "code": "42501",
+    "rls": true
+  },
+  {
+    "at": "2026-12-12T12:14:53.465Z",
+    "name": "anon_mmp_create_person",
+    "status": 401,
+    "code": "42501",
+    "rls": true
+  },
+  {
+    "at": "2026-12-12T12:14:53.764Z",
+    "name": "anon_mmp_begin",
+    "status": 401,
+    "code": "42501",
+    "rls": true
+  },
+  {
+    "at": "2026-12-12T12:14:54.204Z",
+    "name": "anon_mmp_recover",
+    "status": 401,
+    "code": "42501",
+    "rls": true
+  },
+  {
+    "at": "2026-12-12T12:14:54.445Z",
+    "name": "anon_mmp_seal",
+    "status": 401,
+    "code": "42501",
+    "rls": true
+  },
+  {
+    "at": "2026-12-12T12:14:54.684Z",
+    "name": "anon_mmp_finalize",
+    "status": 401,
+    "code": "42501",
+    "rls": true
+  },
+  {
+    "at": "2026-12-12T12:14:54.907Z",
+    "name": "anon_mmp_cancel",
+    "status": 401,
+    "code": "42501",
+    "rls": true
+  },
+  {
+    "at": "2026-12-12T12:14:55.764Z",
+    "name": "person_id_reuse",
+    "status": 400,
+    "code": "P0001",
+    "mmp": "MMP_ID_REUSED",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:14:56.032Z",
+    "name": "russian_case_duplicate",
+    "status": 409,
+    "code": "23505",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:14:56.275Z",
+    "name": "people_owner_scope_case_and_repeat",
+    "passed": true
+  },
+  {
+    "at": "2026-12-12T12:14:57.274Z",
+    "name": "operation_id_reused_changed_payload",
+    "status": 400,
+    "code": "P0001",
+    "mmp": "MMP_ID_REUSED",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:14:59.140Z",
+    "name": "B_cancel_A_operation",
+    "status": 400,
+    "code": "P0001",
+    "mmp": "MMP_OPERATION_NOT_FOUND",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:14:59.393Z",
+    "name": "B_edit_A_visit",
+    "status": 400,
+    "code": "P0001",
+    "mmp": "MMP_VISIT_NOT_FOUND",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:14:59.686Z",
+    "name": "B_delete_A_visit",
+    "status": 400,
+    "code": "P0001",
+    "mmp": "MMP_VISIT_NOT_FOUND",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:14:59.988Z",
+    "name": "B_foreign_place",
+    "status": 400,
+    "code": "P0001",
+    "mmp": "MMP_PLACE_NOT_FOUND",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:15:00.230Z",
+    "name": "B_foreign_person",
+    "status": 400,
+    "code": "P0001",
+    "mmp": "MMP_PERSON_NOT_FOUND",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:15:00.569Z",
+    "name": "client_owner_override",
+    "status": 404,
+    "code": "PGRST202",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:15:00.817Z",
+    "name": "payload_owner_override",
+    "status": 400,
+    "code": "P0001",
+    "mmp": "MMP_UNKNOWN_FIELD",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:15:01.058Z",
+    "name": "A_service_rpc_mmp_service_manifest",
+    "status": 403,
+    "code": "42501",
+    "rls": true
+  },
+  {
+    "at": "2026-12-12T12:15:01.290Z",
+    "name": "anon_service_rpc_mmp_service_manifest",
+    "status": 401,
+    "code": "42501",
+    "rls": true
+  },
+  {
+    "at": "2026-12-12T12:15:01.558Z",
+    "name": "A_service_rpc_mmp_claim_upload",
+    "status": 403,
+    "code": "42501",
+    "rls": true
+  },
+  {
+    "at": "2026-12-12T12:15:01.796Z",
+    "name": "anon_service_rpc_mmp_claim_upload",
+    "status": 401,
+    "code": "42501",
+    "rls": true
+  },
+  {
+    "at": "2026-12-12T12:15:02.032Z",
+    "name": "A_service_rpc_mmp_ack_upload",
+    "status": 403,
+    "code": "42501",
+    "rls": true
+  },
+  {
+    "at": "2026-12-12T12:15:02.275Z",
+    "name": "anon_service_rpc_mmp_ack_upload",
+    "status": 401,
+    "code": "42501",
+    "rls": true
+  },
+  {
+    "at": "2026-12-12T12:15:02.512Z",
+    "name": "A_service_rpc_mmp_verify_uploads",
+    "status": 403,
+    "code": "42501",
+    "rls": true
+  },
+  {
+    "at": "2026-12-12T12:15:02.830Z",
+    "name": "anon_service_rpc_mmp_verify_uploads",
+    "status": 401,
+    "code": "42501",
+    "rls": true
+  },
+  {
+    "at": "2026-12-12T12:15:03.068Z",
+    "name": "A_service_rpc_mmp_confirm_cleanup",
+    "status": 403,
+    "code": "42501",
+    "rls": true
+  },
+  {
+    "at": "2026-12-12T12:15:03.314Z",
+    "name": "anon_service_rpc_mmp_confirm_cleanup",
+    "status": 401,
+    "code": "42501",
+    "rls": true
+  },
+  {
+    "at": "2026-12-12T12:15:03.570Z",
+    "name": "direct_memory_map_GET",
+    "status": 406,
+    "code": "PGRST106",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:15:03.882Z",
+    "name": "direct_memory_map_POST",
+    "status": 406,
+    "code": "PGRST106",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:15:04.117Z",
+    "name": "direct_memory_map_PATCH",
+    "status": 406,
+    "code": "PGRST106",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:15:04.354Z",
+    "name": "direct_memory_map_DELETE",
+    "status": 406,
+    "code": "PGRST106",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:15:07.023Z",
+    "name": "stale_revision",
+    "status": 400,
+    "code": "P0001",
+    "mmp": "MMP_REVISION_CONFLICT",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:15:11.074Z",
+    "name": "CRUD_id_createdAt_revision_repeat_recover_delete_place_people",
+    "passed": true,
+    "simulated_lost_finalize": true
+  },
+  {
+    "at": "2026-12-12T12:15:12.048Z",
+    "name": "Moscow_future_minute",
+    "status": 400,
+    "code": "P0001",
+    "mmp": "MMP_FUTURE_MINUTE",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:15:12.524Z",
+    "name": "invalid_minute_2026-12-10T12:30:00",
+    "status": 400,
+    "code": "P0001",
+    "mmp": "MMP_INVALID_MINUTE",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:15:12.759Z",
+    "name": "invalid_minute_2026-12-10T12:30Z",
+    "status": 400,
+    "code": "P0001",
+    "mmp": "MMP_INVALID_MINUTE",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:15:12.998Z",
+    "name": "invalid_minute_2026-12-10T24:00",
+    "status": 400,
+    "code": "P0001",
+    "mmp": "MMP_INVALID_MINUTE",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:15:13.329Z",
+    "name": "invalid_minute_2026-02-30T12:30",
+    "status": 400,
+    "code": "22008",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:15:13.579Z",
+    "name": "invalid_minute_0000-01-01T12:30",
+    "status": 400,
+    "code": "22008",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:15:14.440Z",
+    "name": "concurrent_begin_one_winner",
+    "statuses": [
+      200,
+      400
+    ],
+    "passed": true
+  },
+  {
+    "at": "2026-12-12T12:17:32.797Z",
+    "name": "eleven_photos",
+    "status": 400,
+    "code": "P0001",
+    "mmp": "MMP_FILE_COUNT",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:17:33.077Z",
+    "name": "three_videos",
+    "status": 400,
+    "code": "P0001",
+    "mmp": "MMP_FILE_COUNT",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:17:33.316Z",
+    "name": "forbidden_mime",
+    "status": 400,
+    "code": "P0001",
+    "mmp": "MMP_INVALID_FILE",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:17:33.565Z",
+    "name": "claimed_size_field",
+    "status": 400,
+    "code": "P0001",
+    "mmp": "MMP_UNKNOWN_FIELD",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:17:40.698Z",
+    "name": "quota_300000000_plus_photo",
+    "status": 400,
+    "code": "P0001",
+    "mmp": "MMP_QUOTA",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:17:46.898Z",
+    "name": "quota_reservations_and_ready_cleanup",
+    "full_charge": 300000000,
+    "final_charge": 0,
+    "no_media_mutation_while_full": true,
+    "max_files": 12,
+    "passed": true
+  },
+  {
+    "at": "2026-12-12T12:18:38.890Z",
+    "name": "staged_download_denied",
+    "status": 400,
+    "code": "NoSuchKey",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:18:39.318Z",
+    "name": "direct_standard_upload",
+    "status": 400,
+    "code": "AccessDenied",
+    "rls": true
+  },
+  {
+    "at": "2026-12-12T12:18:39.587Z",
+    "name": "direct_upsert_upload",
+    "status": 400,
+    "code": "AccessDenied",
+    "rls": true
+  },
+  {
+    "at": "2026-12-12T12:18:40.010Z",
+    "name": "direct_signed_upload",
+    "status": 400,
+    "code": "AccessDenied",
+    "rls": true
+  },
+  {
+    "at": "2026-12-12T12:18:40.957Z",
+    "name": "edge_empty_upload",
+    "status": 413,
+    "code": "MMP_FILE_BYTES",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:18:41.568Z",
+    "name": "edge_wrong_mime",
+    "status": 415,
+    "code": "MMP_MIME",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:18:41.986Z",
+    "name": "edge_owner_path_override",
+    "status": 400,
+    "code": "MMP_INVALID_REQUEST",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:18:43.032Z",
+    "name": "hosted_small_png",
+    "status": 200,
+    "upload_state": "succeeded",
+    "bytes": 68,
+    "ms": 1045,
+    "request_id": "01a26a30-7a35-7f68-8a85-5ea89e304572"
+  },
+  {
+    "at": "2026-12-12T12:18:43.656Z",
+    "name": "hosted_repeated_png",
+    "status": 200,
+    "upload_state": "succeeded",
+    "bytes": 68,
+    "ms": 622,
+    "request_id": "01a26a30-7e4d-721f-9285-f3131ef9a8ce"
+  },
+  {
+    "at": "2026-12-12T12:18:45.167Z",
+    "name": "hosted_small_webm",
+    "status": 200,
+    "upload_state": "succeeded",
+    "bytes": 660,
+    "ms": 1510,
+    "request_id": "01a26a30-80c1-7555-bd70-3b7fe03ca3c4"
+  },
+  {
+    "at": "2026-12-12T12:18:45.440Z",
+    "name": "download_before_finalize",
+    "status": 400,
+    "code": "NoSuchKey",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:18:47.477Z",
+    "name": "active_own_download_image/png",
+    "status": 200,
+    "bytes": 68,
+    "sha256": "2ad8076018d1d3b4ff42b532d85a027de1ab67a586c9038e322457b7b7cfdf1e"
+  },
+  {
+    "at": "2026-12-12T12:18:47.937Z",
+    "name": "B_download_A_image/png",
+    "status": 400,
+    "code": "NoSuchKey",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:18:48.530Z",
+    "name": "anon_download_A_image/png",
+    "status": 400,
+    "code": "NoSuchKey",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:18:49.111Z",
+    "name": "public_url_private_image/png",
+    "status": 400,
+    "code": "NoSuchBucket",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:18:49.897Z",
+    "name": "active_own_download_video/webm",
+    "status": 200,
+    "bytes": 660,
+    "sha256": "9186dc1fd91ff2f6867a74eca9ed90f56edc9ba8c0104ed8d12316ce7a845c3f"
+  },
+  {
+    "at": "2026-12-12T12:18:50.372Z",
+    "name": "B_download_A_video/webm",
+    "status": 400,
+    "code": "NoSuchKey",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:18:50.832Z",
+    "name": "anon_download_A_video/webm",
+    "status": 400,
+    "code": "NoSuchKey",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:18:51.115Z",
+    "name": "public_url_private_video/webm",
+    "status": 400,
+    "code": "NoSuchBucket",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:18:51.571Z",
+    "name": "client_storage_list",
+    "status": 200,
+    "empty_result": true,
+    "no_effect": true
+  },
+  {
+    "at": "2026-12-12T12:18:52.531Z",
+    "name": "client_storage_delete",
+    "status": 200,
+    "empty_result": true,
+    "no_effect": true
+  },
+  {
+    "at": "2026-12-12T12:18:53.593Z",
+    "name": "client_storage_sign",
+    "status": 400,
+    "code": "NoSuchKey",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:18:54.025Z",
+    "name": "client_storage_copy",
+    "status": 400,
+    "code": "NoSuchKey",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:18:54.440Z",
+    "name": "client_storage_move",
+    "status": 400,
+    "code": "NoSuchKey",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:18:55.064Z",
+    "name": "B_keep_A_attachment",
+    "status": 400,
+    "code": "P0001",
+    "mmp": "MMP_ATTACHMENT_NOT_FOUND",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:18:55.307Z",
+    "name": "media_active_checkpoint",
+    "visit": "a1dcea44-4872-422e-93a2-8e0a36f7df38",
+    "operation": "9be63607-3859-4e37-9646-bda346b88f7a",
+    "charge": 728,
+    "passed": true
+  },
+  {
+    "at": "2026-12-12T12:23:52.775Z",
+    "name": "email_password_login_A",
+    "status": 200,
+    "confirmed": true
+  },
+  {
+    "at": "2026-12-12T12:23:53.246Z",
+    "name": "current_state_A",
+    "charged_bytes": 728,
+    "operations": []
+  },
+  {
+    "at": "2026-12-12T12:23:53.562Z",
+    "name": "email_password_login_B",
+    "status": 200,
+    "confirmed": true
+  },
+  {
+    "at": "2026-12-12T12:23:53.816Z",
+    "name": "current_state_B",
+    "charged_bytes": 15728640,
+    "operations": [
+      {
+        "id": "1281eca9-9155-42dd-91f4-dc2a4c3e0c46",
+        "state": "uploading",
+        "files": [
+          {
+            "id": "7321e10c-2234-43db-a5a7-19a4c603c236",
+            "state": "staged",
+            "upload_state": "ready",
+            "charged_bytes": 15728640
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-12T12:25:23.188Z",
+    "name": "photo-cap_attempt_started",
+    "cap": 15728640
+  },
+  {
+    "at": "2026-12-12T12:28:08.219Z",
+    "name": "photo-cap_plus_one",
+    "status": 503,
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:28:17.910Z",
+    "name": "hosted_photo-cap_exact",
+    "status": 200,
+    "upload_state": "succeeded",
+    "bytes": 15728640,
+    "ms": 9111,
+    "request_id": "01a26a39-3807-7ce9-90d4-911a606ca067"
+  },
+  {
+    "at": "2026-12-12T12:28:28.798Z",
+    "name": "photo-cap_deleted_physical",
+    "status": 400,
+    "code": "NoSuchKey",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:28:29.072Z",
+    "name": "photo-cap_upload_hash_delete_cleanup",
+    "cap": 15728640,
+    "sha256": "ebd71125ddbf22345179ce2effc559ef4ace63152418f9469f0bf9e7e4f27ad1",
+    "charge": 0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-12T12:28:29.375Z",
+    "name": "video-cap_attempt_started",
+    "cap": 50000000
+  },
+  {
+    "at": "2026-12-12T12:29:31.971Z",
+    "name": "video-cap_plus_one",
+    "status": 502,
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:30:41.723Z",
+    "name": "hosted_video-cap_exact",
+    "status": 200,
+    "upload_state": "succeeded",
+    "bytes": 50000000,
+    "ms": 68768,
+    "request_id": "01a26a3b-4a8a-7892-983b-77b97db1ac7d"
+  },
+  {
+    "at": "2026-12-12T12:31:23.703Z",
+    "name": "video-cap_deleted_physical",
+    "status": 400,
+    "code": "NoSuchKey",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T12:31:23.971Z",
+    "name": "video-cap_upload_hash_delete_cleanup",
+    "cap": 50000000,
+    "sha256": "d765b5cf63a451acaa3fb89c941e99ca11e1ab9e841917a03c62eeb0564bb924",
+    "charge": 0,
+    "passed": true
+  },
+  {
+    "at": "2026-12-12T12:26:23.938Z",
+    "name": "client_TUS_creation_upload",
+    "status": 403,
+    "rls": true,
+    "evidence_source": "restored from captured tool output; concurrent local evidence overwrite"
+  },
+  {
+    "at": "2026-12-12T12:26:24.543Z",
+    "name": "client_S3_PUT",
+    "status": 403,
+    "code": "AccessDenied",
+    "session_token": true,
+    "evidence_source": "restored from captured tool output; concurrent local evidence overwrite"
+  },
+  {
+    "at": "2026-12-12T12:26:24.886Z",
+    "name": "client_S3_GET",
+    "status": 404,
+    "code": "NoSuchKey",
+    "session_token": true,
+    "evidence_source": "restored from captured tool output; concurrent local evidence overwrite"
+  },
+  {
+    "at": "2026-12-12T12:26:28.490Z",
+    "name": "wrong_origin",
+    "status": 403,
+    "code": "MMP_ORIGIN",
+    "evidence_source": "restored from captured tool output; concurrent local evidence overwrite"
+  },
+  {
+    "at": "2026-12-12T12:26:28.657Z",
+    "name": "invalid_JWT",
+    "status": 401,
+    "code": "UNAUTHORIZED_INVALID_JWT_FORMAT",
+    "evidence_source": "restored from captured tool output; concurrent local evidence overwrite"
+  },
+  {
+    "at": "2026-12-12T18:27:49.779Z",
+    "name": "email_password_login_A",
+    "status": 200,
+    "confirmed": true
+  },
+  {
+    "at": "2026-12-12T18:27:50.487Z",
+    "name": "email_password_login_B",
+    "status": 200,
+    "confirmed": true
+  },
+  {
+    "at": "2026-12-12T18:27:57.272Z",
+    "name": "real_DB_claim_race_local_handlers",
+    "statuses": [
+      202,
+      200
+    ],
+    "outgoing_storage_posts": 1,
+    "real_backend": true,
+    "controlled_barrier": true
+  },
+  {
+    "at": "2026-12-12T18:27:59.171Z",
+    "name": "cancel_after_claim_late_ack_real_Storage",
+    "before_ack": 202,
+    "after_ack": 200,
+    "real_backend": true,
+    "artificial_delay": true
+  },
+  {
+    "at": "2026-12-12T18:27:59.677Z",
+    "name": "cancel_before_claim_stops_upload",
+    "status": 409,
+    "code": "MMP_UPLOAD_CLOSED",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T18:28:01.383Z",
+    "name": "seal_before_claim_stops_upload",
+    "status": 409,
+    "code": "MMP_UPLOAD_CLOSED",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T18:28:02.319Z",
+    "name": "hosted_partial_set_upload",
+    "status": 200,
+    "upload_state": "succeeded",
+    "bytes": 68,
+    "ms": 410,
+    "request_id": "01a26b82-9c52-7bfb-a39a-05616ab135ec"
+  },
+  {
+    "at": "2026-12-12T18:28:02.682Z",
+    "name": "verify_incomplete_set",
+    "status": 409,
+    "code": "MMP_UPLOAD_UNSETTLED",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T18:28:03.337Z",
+    "name": "verify_failure_full_rollback_and_mixed_cleanup",
+    "real_backend": true,
+    "full_reserves_retained": true,
+    "passed": true
+  },
+  {
+    "at": "2026-12-12T18:28:04.690Z",
+    "name": "lost_ack_response_recovered_durable_success",
+    "simulated_response_loss": true,
+    "real_backend": true,
+    "passed": true
+  },
+  {
+    "at": "2026-12-12T18:28:05.138Z",
+    "name": "hosted_remove_fault_fixture",
+    "status": 200,
+    "upload_state": "succeeded",
+    "bytes": 68,
+    "ms": 331,
+    "request_id": "01a26b82-a7a6-7b94-b328-86df4735871a"
+  },
+  {
+    "at": "2026-12-12T18:28:06.201Z",
+    "name": "lost_remove_response_keeps_charge_until_safe_retry",
+    "simulated_response_loss": true,
+    "real_backend": true,
+    "passed": true
+  },
+  {
+    "at": "2026-12-12T18:28:07.931Z",
+    "name": "unknown_claim-response",
+    "who": "B",
+    "status": 503,
+    "cleanup": 202,
+    "reserve": 15728640,
+    "storage_posts": 0,
+    "object_visible": false,
+    "simulated_fault": true,
+    "real_backend": true
+  },
+  {
+    "at": "2026-12-12T18:28:10.284Z",
+    "name": "unknown_upload-receipt",
+    "who": "A",
+    "status": 202,
+    "cleanup": 202,
+    "reserve": 15728640,
+    "storage_posts": 1,
+    "object_visible": true,
+    "simulated_fault": true,
+    "real_backend": true
+  },
+  {
+    "at": "2026-12-12T18:28:11.632Z",
+    "name": "unknown_reservations_explicit_boundary",
+    "A": 15729368,
+    "B": 15728640,
+    "existing_active_intact": true,
+    "no_media_mutations_continue": true
+  },
+  {
+    "at": "2026-12-12T18:28:49.770Z",
+    "name": "email_password_login_B",
+    "status": 200,
+    "confirmed": true
+  },
+  {
+    "at": "2026-12-12T18:31:48.318Z",
+    "name": "hosted_overflow_final_15728640",
+    "status": 503,
+    "ms": 177339,
+    "upload_state": "ready",
+    "charged_bytes": 15728640,
+    "expected_413": false,
+    "request_id": "01a26b83-9ca9-763d-a181-a3f50d34ba26"
+  },
+  {
+    "at": "2026-12-12T22:37:36.247Z",
+    "name": "email_password_login_A",
+    "status": 200,
+    "confirmed": true
+  },
+  {
+    "at": "2026-12-12T22:37:36.732Z",
+    "name": "current_state_A",
+    "charged_bytes": 15729368,
+    "operations": [
+      {
+        "id": "714be68d-6a77-4381-b153-786bf00a7efc",
+        "state": "cancelled_pending",
+        "files": [
+          {
+            "id": "c3ecb690-1595-4e0c-87ca-8fce9a4b8d71",
+            "state": "cleanup",
+            "upload_state": "in_flight",
+            "charged_bytes": 15728640
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-12T22:37:37.023Z",
+    "name": "email_password_login_B",
+    "status": 200,
+    "confirmed": true
+  },
+  {
+    "at": "2026-12-12T22:37:37.277Z",
+    "name": "current_state_B",
+    "charged_bytes": 65728640,
+    "operations": [
+      {
+        "id": "271b5ee6-5e65-4497-83c8-70472b29ab4e",
+        "state": "cancelled_pending",
+        "files": [
+          {
+            "id": "f8d85e1a-d592-4718-ace2-e614d5d3e67a",
+            "state": "cleanup",
+            "upload_state": "in_flight",
+            "charged_bytes": 15728640
+          }
+        ]
+      },
+      {
+        "id": "d15238e4-8100-46de-8047-5cd9a416e154",
+        "state": "uploading",
+        "files": [
+          {
+            "id": "3000a91b-5556-4ca0-aef9-026a743ffa33",
+            "state": "staged",
+            "upload_state": "ready",
+            "charged_bytes": 50000000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-12T22:39:08.027Z",
+    "name": "email_password_login_B",
+    "status": 200,
+    "confirmed": true
+  },
+  {
+    "at": "2026-12-12T22:39:09.295Z",
+    "name": "previous_overflow_ready_cleanup",
+    "operation": "d15238e4-8100-46de-8047-5cd9a416e154",
+    "passed": true
+  },
+  {
+    "at": "2026-12-12T22:39:42.692Z",
+    "name": "hosted_overflow_final_15728640",
+    "status": 413,
+    "code": "MMP_FILE_BYTES",
+    "ms": 32246,
+    "upload_state": "ready",
+    "charged_bytes": 15728640,
+    "expected_413": true,
+    "request_id": "01a26c69-0420-7456-a1ec-cc5aab70ea4a"
+  },
+  {
+    "at": "2026-12-12T23:13:28.058Z",
+    "name": "email_password_login_A",
+    "status": 200,
+    "confirmed": true
+  },
+  {
+    "at": "2026-12-12T23:13:28.524Z",
+    "name": "current_state_A",
+    "charged_bytes": 15729368,
+    "operations": [
+      {
+        "id": "714be68d-6a77-4381-b153-786bf00a7efc",
+        "state": "cancelled_pending",
+        "files": [
+          {
+            "id": "c3ecb690-1595-4e0c-87ca-8fce9a4b8d71",
+            "state": "cleanup",
+            "upload_state": "in_flight",
+            "charged_bytes": 15728640
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-12T23:13:28.785Z",
+    "name": "email_password_login_B",
+    "status": 200,
+    "confirmed": true
+  },
+  {
+    "at": "2026-12-12T23:13:29.012Z",
+    "name": "current_state_B",
+    "charged_bytes": 65728640,
+    "operations": [
+      {
+        "id": "271b5ee6-5e65-4497-83c8-70472b29ab4e",
+        "state": "cancelled_pending",
+        "files": [
+          {
+            "id": "f8d85e1a-d592-4718-ace2-e614d5d3e67a",
+            "state": "cleanup",
+            "upload_state": "in_flight",
+            "charged_bytes": 15728640
+          }
+        ]
+      },
+      {
+        "id": "24360de9-e761-4fc0-a949-aeed15dce9a8",
+        "state": "uploading",
+        "files": [
+          {
+            "id": "a7655e19-758a-43f4-bf98-170d58f37c1a",
+            "state": "staged",
+            "upload_state": "ready",
+            "charged_bytes": 50000000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "at": "2026-12-12T23:34:53.964Z",
+    "name": "email_password_login_B",
+    "status": 200,
+    "confirmed": true
+  },
+  {
+    "at": "2026-12-12T23:34:56.921Z",
+    "name": "overflow_interrupted_ready_cleanup",
+    "operation": "24360de9-e761-4fc0-a949-aeed15dce9a8",
+    "passed": true
+  },
+  {
+    "at": "2026-12-12T23:34:57.326Z",
+    "name": "video_plus_one_final_attempt_started",
+    "cap": 50000000
+  },
+  {
+    "at": "2026-12-12T23:36:44.593Z",
+    "name": "video_plus_one_final_result",
+    "status": 413,
+    "code": "MMP_FILE_BYTES",
+    "ms": 106957,
+    "expected_413": true,
+    "upload_state": "ready",
+    "charged_bytes": 50000000,
+    "request_id": "01a26c9d-386e-7e8e-9570-97724440895b"
+  },
+  {
+    "at": "2026-12-12T23:37:18.763Z",
+    "name": "email_password_login_A",
+    "status": 200,
+    "confirmed": true
+  },
+  {
+    "at": "2026-12-12T23:37:18.954Z",
+    "name": "email_password_login_B",
+    "status": 200,
+    "confirmed": true
+  },
+  {
+    "at": "2026-12-12T23:37:19.259Z",
+    "name": "B_Edge_upload_A_manifest",
+    "status": 409,
+    "code": "MMP_OPERATION_NOT_FOUND",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T23:37:19.439Z",
+    "name": "B_direct_upsert_A_active",
+    "status": 400,
+    "code": "AccessDenied",
+    "rls": true
+  },
+  {
+    "at": "2026-12-12T23:37:20.113Z",
+    "name": "B_delete_A_active_no_effect",
+    "status": 200,
+    "empty_result": true,
+    "owner_sha256_unchanged": true
+  },
+  {
+    "at": "2026-12-12T23:37:22.194Z",
+    "name": "edit_removed_photo_physically_absent",
+    "status": 400,
+    "code": "NoSuchKey",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T23:37:23.370Z",
+    "name": "delete_video_physically_absent",
+    "status": 400,
+    "code": "NoSuchKey",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T23:37:23.618Z",
+    "name": "edit_delete_cleanup_active_retention",
+    "passed": true,
+    "final_charge": 15728640
+  },
+  {
+    "at": "2026-12-12T23:37:24.002Z",
+    "name": "email_password_login_A",
+    "status": 200,
+    "confirmed": true
+  },
+  {
+    "at": "2026-12-12T23:37:26.834Z",
+    "name": "unknown_cleanup_file_private_A",
+    "status": 400,
+    "code": "NoSuchKey",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T23:37:27.164Z",
+    "name": "final_audit_A",
+    "visits": 0,
+    "places": 0,
+    "people": 1,
+    "charge": 15728640,
+    "state": "cancelled_pending",
+    "upload_state": "in_flight",
+    "visible_object": true,
+    "object_bytes": 68,
+    "recover": 202,
+    "operation": "714be68d-6a77-4381-b153-786bf00a7efc",
+    "attachment": "c3ecb690-1595-4e0c-87ca-8fce9a4b8d71"
+  },
+  {
+    "at": "2026-12-12T23:37:27.349Z",
+    "name": "email_password_login_B",
+    "status": 200,
+    "confirmed": true
+  },
+  {
+    "at": "2026-12-12T23:37:28.063Z",
+    "name": "unknown_cleanup_file_private_B",
+    "status": 400,
+    "code": "NoSuchKey",
+    "rls": false
+  },
+  {
+    "at": "2026-12-12T23:37:28.326Z",
+    "name": "final_audit_B",
+    "visits": 0,
+    "places": 0,
+    "people": 1,
+    "charge": 15728640,
+    "state": "cancelled_pending",
+    "upload_state": "in_flight",
+    "visible_object": false,
+    "object_bytes": 0,
+    "recover": 202,
+    "operation": "271b5ee6-5e65-4497-83c8-70472b29ab4e",
+    "attachment": "f8d85e1a-d592-4718-ace2-e614d5d3e67a"
+  },
+  {
+    "at": "2026-12-12T23:37:28.537Z",
+    "name": "final_auth_configuration",
+    "confirmed_users": 2,
+    "signup": false,
+    "anonymous": false
+  },
+  {
+    "at": "2026-12-12T23:39:29.408805+00:00",
+    "name": "final_SQL_Editor_audit",
+    "source": "observed Dashboard SQL result",
+    "people": 2,
+    "places": 0,
+    "visits": 0,
+    "active_files": 0,
+    "unknown_files": 2,
+    "charged_bytes_A": 15728640,
+    "charged_bytes_B": 15728640,
+    "storage_objects": 1,
+    "storage_bytes": 68,
+    "default_probe_absent": true,
+    "upgrade_alias_present": true
+  },
+  {
+    "at": "2026-12-12T23:39:29.409208+00:00",
+    "name": "final_gateway_setting",
+    "source": "observed Dashboard switch",
+    "verify_jwt": true
+  }
+]
