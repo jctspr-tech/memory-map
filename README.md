@@ -1,5 +1,9 @@
 # Личная карта воспоминаний
 
+Целевой HTTPS URL: [memory-map-jctspr.pages.dev](https://memory-map-jctspr.pages.dev/). Pages Free проект и CI secrets настроены, первый deploy готовится. **Публичная приемка еще не завершена**, Stadia/CORS/A-B будут проверены отдельно.
+
+Публичный [репозиторий](https://github.com/jctspr-tech/memory-map), [успешный CI](https://github.com/jctspr-tech/memory-map/actions/runs/49133499378), commit `c181510496860c6f70d045d04ce503c3af730804`. Тесты и release artifact проверены; **сайт по HTTPS пока не опубликован**. Cloudflare/Stadia требуют входа пользователя; deploy-конфигурация с согласованным Wrangler 4.173.1 подготовлена локально. Последующие старые описания подготовки относятся к своим этапам.
+
 Публичный выпуск и CI/CD прямо поручены, подготовка идет. Cloudflare Pages Free + GitHub Actions выбраны, регистрация Stadia Free разрешена; выпуск выполняется, app/успешный CI URL еще не получены. [Текущие результаты и оставшиеся шаги](docs/public-release-checks-2026-12-13.md).
 
 React + Vite + Leaflet, Supabase Auth/PostgreSQL/private Storage. Локальное приложение подключено к выделенному бесплатному тестовому Supabase. Вход только в заранее выданные подтвержденные аккаунты, без регистрации. Записи/участники/фото/видео разделены сервером по владельцам.

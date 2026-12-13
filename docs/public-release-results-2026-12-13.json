@@ -1,9 +1,9 @@
 {
   "date": "2026-12-13",
-  "status": "release_in_progress_awaiting_host_logins",
+  "status": "cloudflare_free_configured_deployment_pending",
   "publicRepository": "https://github.com/jctspr-tech/memory-map",
   "publicApplication": null,
-  "successfulWorkflow": null,
+  "successfulWorkflow": "https://github.com/jctspr-tech/memory-map/actions/runs/49133499378",
   "deployment": null,
   "candidateFilesScanned": 99,
   "knownCredentialMatches": [],
@@ -54,7 +54,7 @@
   },
   "releaseArtifactHash": "e3525974c36128b29850aec614c403d439acc4815b5c10ffcbabc8a529e11a4a",
   "limitations": [
-    "No public CI run or deployment",
+    "Actual CI test and release-artifact passed; deployment and public acceptance remain pending",
     "Deployed backend CORS unchanged",
     "Stadia public domain not authorized",
     "New live private-file probes not run",
@@ -63,5 +63,41 @@
   ],
   "npmCiIgnoreScripts": "passed; pinned dependencies unchanged",
   "publicRoot": "b438fc7ce93b4a2bbec663525884d93d3802ba64",
-  "originalHistoryBackedUpLocally": true
+  "originalHistoryBackedUpLocally": true,
+  "publishedCommit": "c181510496860c6f70d045d04ce503c3af730804",
+  "publishedHistoryScan": {
+    "commits": 5,
+    "uniqueBlobs": 125,
+    "knownPrivateMatches": 0,
+    "authorAndCommitterNoreply": true,
+    "pushedRef": "refs/heads/main"
+  },
+  "ciArtifact": {
+    "id": 16684546004,
+    "name": "release-dist-c181510496860c6f70d045d04ce503c3af730804",
+    "archiveDigest": "sha256:e0ae7026bd938df8700a3824e06db9a1a93b869e8b495e7810bf528973f8d29c",
+    "files": 5,
+    "artifactSha256": "e3525974c36128b29850aec614c403d439acc4815b5c10ffcbabc8a529e11a4a",
+    "downloadedAndVerified": true
+  },
+  "wrangler": {
+    "version": "4.173.1",
+    "authorized": "CI deploy-job only",
+    "installedLocally": false,
+    "deployJob": "configured, about to commit/run"
+  },
+  "pendingUserAction": "Stadia still shows login; complete Free authentication/registration",
+  "targetApplication": "https://memory-map-jctspr.pages.dev/",
+  "cloudflare": {
+    "project": "memory-map-jctspr",
+    "planObserved": "Free current plan",
+    "priorProjects": 0,
+    "source": null,
+    "productionBranch": "main",
+    "tokenPermission": "Cloudflare Pages: Edit; one account",
+    "tokenExpiration": "2027-03-13",
+    "credentialsLocation": "GitHub Actions secrets only",
+    "tokenValueLogged": false,
+    "tokenFileCreated": false
+  }
 }

@@ -1,5 +1,25 @@
 # Публичный выпуск и CI/CD, 13 декабря 2026
 
+## Cloudflare настроен, первый HTTPS deploy выполняется, 13 декабря
+
+В текущем Cloudflare-аккаунте подтвержден план Free, до создания проектов не было. После временного unknown error создан ровно один Pages Direct Upload `memory-map-jctspr`, production branch main, source/Git connection отсутствует. Целевой URL https://memory-map-jctspr.pages.dev/ еще не принят как работающий сайт. Платежное средство/платный upgrade/домены не подключались.
+
+С отдельным подтверждением пользователя создан токен только Cloudflare Pages: Edit для одного аккаунта, срок до 13 марта 2027. Проверены active и доступ к созданному проекту. Token/account ID сохранены только в GitHub Actions secrets; значение не печаталось и не сохранялось в локальный файл. Передача через одноразовую loopback-форму; первая попытка отвергнута Origin guard до внешних действий, после исправления Referrer-Policy same-origin прошла. Repo vars содержат только публичные config/имя проекта/URL. Временный приемник закрывается после передачи.
+
+Deploy-job использует согласованный Wrangler 4.173.1 только в отдельном каталоге runner, без локальной установки и без dependencies приложения; получает тот же release artifact, сверяет manifest/config/hash и ничего не пересобирает. Последний успешный CI без deploy остается отдельным свидетельством; новый CI с deploy требуется дождаться. CORS код и точный публичный allowlist сейчас готовятся в существующем Supabase; JWT gateway/Auth/getUser/RLS сохраняются. Stadia все еще показывает login; регистрация/домен и реальные тайлы остаются непринятыми.
+
+
+## Публичный Git и CI подтверждены, HTTPS ожидает входа, 13 декабря
+
+Публичный [репозиторий](https://github.com/jctspr-tech/memory-map) содержит пять коммитов на `main`, текущий опубликованный SHA `c181510496860c6f70d045d04ce503c3af730804`. [GitHub Actions](https://github.com/jctspr-tech/memory-map/actions/runs/49133499378) фактически завершился success: test и release-artifact зеленые. Это CI/артефакт, еще не публикация сайта. Весь публикуемый main проверен перед push: 5 commits/125 unique blobs, известных credentials/личного email/путей пользователя не найдено; все author/committer email noreply. Отправлен только main, backup bundle и внутренние refs Codex остались локально.
+
+Скачанный CI artifact проверен независимо: sourceDirty=false, пять файлов, commit/SHA-256 соответствуют manifest, artifactSha256 `e3525974c36128b29850aec614c403d439acc4815b5c10ffcbabc8a529e11a4a`. Точные исходные build-файлы не изменились относительно локальной проверки.
+
+Wrangler отдельно согласован пользователем только в deploy-job, версия **4.173.1**, без локальной установки/изменения dependencies приложения. Локально добавлен deploy-job после release-artifact с download/hash gate, установкой CLI вне checkout до передачи credentials, отдельным шагом Pages upload без rebuild, защитой от устаревшего commit и HTTP-проверкой manifest/каждого файла. Эти новые изменения пока не закоммичены/не отправлены: имя Free Pages-проекта, URL и минимальные Cloudflare secrets еще не настроены. Deploy не запускался.
+
+Cloudflare Dashboard и Stadia открыты на страницах входа. Сейчас нужен ручной вход/завершение Free-регистрации, CAPTCHA/email/terms при запросе сервиса. Общие решения Cloudflare Pages Free/GitHub Actions/Stadia Free/noreply/Wrangler уже подтверждены. После возврата управления: проверить реальные Free-аккаунты и отсутствие дублей, создать Pages Direct Upload без независимого Git-autodeploy, настроить точный домен/CORS/Stadia, финализировать CI deployment и публичную A/B-приемку. Публичный HTTPS URL/deployment пока отсутствуют. Backend/unknown/старый IndexedDB не менялись.
+
+
 Статус: **выпуск выполняется, HTTPS еще не принят**. Cloudflare Pages Free, GitHub Actions, Stadia Free и замена email прямо подтверждены пользователем. Создан [публичный репозиторий](https://github.com/jctspr-tech/memory-map); app/успешный Actions run/deployed SHA еще не получены. Страницы Cloudflare и Stadia требуют пользовательского входа. Исходная история сохранена в исключенном локальном bundle; публичный корень b438fc7ce93b4a2bbec663525884d93d3802ba64 содержит то же дерево с noreply и исходными временами. Новые commits группируют реальные накопленные изменения; промежуточные commits не объявляются отдельно принятыми. Нижние пункты ожидания выбора описывают предыдущую подготовку. [Санитизированные результаты](public-release-results-2026-12-13.json). Не использовать этот отчет как подтверждение публичной приемки.
 
 ## Предложенные бесплатные площадки
